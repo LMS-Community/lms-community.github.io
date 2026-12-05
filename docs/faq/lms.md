@@ -94,6 +94,29 @@ title: Lyrion Music Server FAQ
 
     Do not forget to reset the log levels after diagnosing an issue otherwise you risk filling up the storage if running on a system with limited capacity.
 
+### Why do some podcasts or radio streams fail with "426 Upgrade Required"?
+
+:   Some podcast hosts and content delivery networks refuse requests made with the old HTTP/1.0 protocol
+    and reply with "426 Upgrade Required". LMS versions before 9.2.0 use HTTP/1.0 when they look up a remote stream,
+    so these items fail to play and server.log shows something like:
+
+    ```
+    [26-11-01 21:11:39.2133] Slim::Utils::Scanner::Remote::__ANON__ (228) Error: Can't connect to remote server to retrieve playlist for, https://...: 426 Upgrade Required.
+    ```
+
+    LMS 9.2.0 and later notice this reply and try again with HTTP/1.1, so upgrading LMS fixes it.
+    After the upgrade, check under Settings / Information that the new version is the one actually running:
+    an old LMS process that is still running can hold on to the ports.
+
+    To check whether a server is the culprit, run this on the LMS machine:
+
+    ```
+    curl -I --http1.0 <stream URL>
+    curl -I --http1.1 <stream URL>
+    ```
+
+    If the first returns 426 and the second does not, the server needs HTTP/1.1.
+
 ### Why is my frequently asked question not answered here?
 
 :   That is a good question.
