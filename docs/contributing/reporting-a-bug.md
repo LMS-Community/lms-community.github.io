@@ -19,6 +19,8 @@ Chances are that the bug you discovered was already fixed in a subsequent versio
 
 Please search the [issue tracker](https://github.com/LMS-Community/slimserver/issues) and [discussion board](https://github.com/LMS-Community/slimserver/discussions) if someone else already submitted your bug. Also check if there is also a discussion going on the [forums](https://forums.lyrion.org/).
 
+The forum's own search often misses older threads. A web search limited to the forum usually finds more: in Google, start your search with `site:forums.lyrion.org`, for example `site:forums.lyrion.org 426 Upgrade Required`.
+
 ## Submitting an issue
 
 If you did not find a previous report of your issue you can submit your report to the public [issue tracker](https://github.com/LMS-Community/slimserver/issues). Please include the following in your report:
