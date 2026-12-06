@@ -175,6 +175,21 @@ title: Lyrion Music Server FAQ
     remove it. Find the station's direct stream URL (see above) and save that as a favorite or preset instead
     of the TuneIn entry: the stream then plays without TuneIn in between.
 
+### How do I play music on my computer?
+
+:   Install a software player on the computer; it then shows up in LMS like any other player.
+
+    - On the computer that runs LMS: install the *Local Player* plugin under Settings / Manage Plugins.
+      It uses Squeezelite to play through that computer's audio output.
+    - In any web browser: install the *LyrionJS* plugin under Settings / Manage Plugins and open its page;
+      the browser then shows up as a player.
+    - On a Windows PC: *Squeezelite-X* (Microsoft Store) or *WinSqueeze*.
+    - On macOS: *LyrionPlay*, or *Fidelia* (paid).
+    - On any system: *Squeezelite*, a command-line player.
+
+    See [Software based players](../players-and-controllers/index.md#software-based-players) and
+    [Applications](../extensions/applications/index.md) for links to these and more.
+
 ### Why is my frequently asked question not answered here?
 
 :   That is a good question.
