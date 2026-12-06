@@ -9,21 +9,15 @@ title: Lyrion Music Server FAQ
     any more: each service is a plugin that runs in your own LMS. Install it under Settings / Manage Plugins,
     restart LMS when asked, and then set up your account in the plugin's settings.
 
-    - Spotify: Spotty, or SpotOn (see below)
+    - Spotify: Spotty or SpotOn
     - TIDAL: TIDAL local
     - Qobuz: Qobuz
     - Deezer: Deezer local
     - Pandora: Pyrrha (a third-party plugin that plays your Pandora stations; it is not approved by Pandora)
 
     The [plugin directory](../plugins/directory.md) lists these and other services, such as SoundCloud,
-    Mixcloud and YouTube.
-
-    SpotOn is a third-party Spotify plugin that is not in the plugin directory. To install it, add
-    `https://raw.githubusercontent.com/stiefenm/spoton/main/repo.xml` under Settings / Manage Plugins /
-    Additional Repositories. Unlike Spotty, SpotOn works as a Spotify Connect device on some platforms
-    (tested on Linux), so you can pick your players in the Spotify app and control them from there.
-    On Linux it can also play through Spotify's own Soloist client, up to lossless quality. Both plugins
-    need Spotify Premium.
+    Mixcloud and YouTube. If you're unsure which plugin suits you, ask in the
+    [forums](https://forums.lyrion.org).
 
 ### What are logs?
 
