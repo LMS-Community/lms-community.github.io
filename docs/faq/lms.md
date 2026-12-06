@@ -3,6 +3,22 @@ layout: default
 title: Lyrion Music Server FAQ
 ---
 
+### How do I use Spotify, TIDAL, Qobuz, Deezer or Pandora with LMS?
+
+:   These services used to run through MySqueezebox.com. Since LMS 8.5.0 nothing depends on MySqueezebox.com
+    any more: each service is a plugin that runs in your own LMS. Install it under Settings / Manage Plugins,
+    restart LMS when asked, and then set up your account in the plugin's settings.
+
+    - Spotify: Spotty or SpotOn
+    - TIDAL: TIDAL local
+    - Qobuz: Qobuz
+    - Deezer: Deezer local
+    - Pandora: Pyrrha (a third-party plugin that plays your Pandora stations; it is not approved by Pandora)
+
+    The [plugin directory](../plugins/directory.md) lists these and other services, such as SoundCloud,
+    Mixcloud and YouTube. If you're unsure which plugin suits you, ask in the
+    [forums](https://forums.lyrion.org).
+
 ### What are logs?
 
 :   Logs are records written by software modules. They generally record significant events and, in particular, problems
