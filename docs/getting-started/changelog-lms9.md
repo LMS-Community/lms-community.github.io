@@ -9,6 +9,7 @@
 	- Allow plugins to provide custom fonts to be used when rendering non-latin text on ip3k based players.
 	- Added Catalan translation - thanks @rroset!
 	- Improved Norwegian (Bokmål) translation, add support for Nynorsk - thanks @LarsSimonsen!
+	- Proxy https requests for applet downloads through LMS.
 	- [#1679](https://github.com/LMS-Community/slimserver/pull/1679) \- CLI: the `alarms` query returns `usesdefaultvolume` (1 when an alarm follows the player's default alarm volume), and `alarm add|update` accept `usedefaultvolume:1` to return an alarm to it - so clients can show and reset an alarm's own volume (@michalstrelec)
 	- [#1286](https://github.com/LMS-Community/slimserver/issues/1286) \- Display album cover for AudioAddict stations (inspired by some work by @mcduman)
 	- [#1541](https://github.com/LMS-Community/slimserver/pull/1541) \- Add per-player timezone support: players can now display date and time, and fire alarms, in their own timezone rather than the server's. (@boudekerk)
@@ -19,6 +20,7 @@
 	- [#1629](https://github.com/LMS-Community/slimserver/pull/1629) \- MusicIP: add host setting and Dynamic Path Conversion (@jonstahl)
 	- [#1635](https://github.com/LMS-Community/slimserver/pull/1635) \- Return results technical data from transcoding in "status" query (@SamInPgh)
 	- [#1660](https://github.com/LMS-Community/slimserver/pull/1660) \- Expose the LMS host's current UTC offset through the "date" query (@mfs-adam)
+	- [#1741](https://github.com/LMS-Community/slimserver/issues/1741) \- Stream source for static FLAC MPEG-DASH manifests (e.g. TIDAL Hi-Res), for use by service plugins.
 
 - Server Changes:
 
@@ -28,6 +30,7 @@
 	- Improve artwork matching based on track metadata.
 	- Allow a plugin to provide custom bitrate/sample size handling by providing a Slim::Player::Song::handleSampleAndBitrate() method.
 	- The plugin manager now shows a warning about the potential security implications of installing third-party plugins on first access.
+	- Try to fix a few memory leaks in various places.
 	- Updated French translation - thanks @Franck-Berry!
 	- Updated Swedish translation - thanks @JohanSaaw!
 	- [#1548](https://github.com/LMS-Community/slimserver/pull/1548) \- Updated Czech translation (@mipa87)
@@ -45,6 +48,7 @@
 	- Improve SSL support for Windows and macOS builds, updating Mozilla::CA to the latest version.
 	- Update Audio::Scan module to version 1.13 (macOS, Linux Perl 5.32 x86\_64) (@ralphy, @arigit, @cheesestraws)
 	- Update Audio::Scan module to version 1.14 (Windows, Linux Perl 5.34/5.36/5.40, macOS arm64) (@ralphy)
+	- Add support for Perl 5.44 on x86\_64 Linux.
 	- RPM packages cleanup to better integrate with system standards (@mavit)
 	- Removed unused Mac/Windows code from the auto-rescan process (@mavit)
 	- [#106](https://github.com/LMS-Community/slimserver-platforms/pull/106) \- Removal of SYSV Init support and better systemd support in the RPM package for Red Hat/SUSE (@JohanSaaw, @mavit)
@@ -81,7 +85,6 @@
 	- [#1722](https://github.com/LMS-Community/slimserver/pull/1722) \- Fix for smart crossfade not working across albums (@oreillymj)
 	- [#1735](https://github.com/LMS-Community/slimserver/pull/1735) \- don't unescape a remote URL because of an escaped URL in its query
 	- [#1736](https://github.com/LMS-Community/slimserver/pull/1736) \- Podcasts: don't split an episode title containing " - " into artist and title (@arakeis)
-	- [Fix TLS 1.3 delays](https://forums.lyrion.org/forum/developer-forums/developers/1843047) (thanks for the investigation, @crystalgipsy)
 
 - Other:
 
@@ -109,6 +112,7 @@
 	- [#1680](https://github.com/LMS-Community/slimserver/pull/1680) \- Don't crash the info menus on an id that doesn't exist (@jonstahl).
 	- [#1692](https://github.com/LMS-Community/slimserver/issues/1692) \- Incorrect YEAR values for M4A files when DAY is an array reference.
 	- [Fix error downloading plugin updates from Github due to excessively long headers.](https://forums.lyrion.org/forum/user-forums/logitech-media-server/1839647-error-downloading-plugin-updates)
+	- [Fix TLS 1.3 delays](https://forums.lyrion.org/forum/developer-forums/developers/1843047) (thanks for the investigation, @crystalgipsy)
 
 - Other:
 
