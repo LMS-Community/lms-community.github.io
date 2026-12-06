@@ -117,6 +117,38 @@ title: Lyrion Music Server FAQ
 
     If the first returns 426 and the second does not, the server needs HTTP/1.1.
 
+### How do I play an internet radio station that isn't in the radio menus?
+
+:   If you know the station's direct stream URL, LMS can play it without any directory service.
+    A direct stream URL points at the audio itself (often ending in `.mp3`, `.aac`, `.pls` or `.m3u`),
+    not at the station's web page or a TuneIn link.
+
+    - Default web interface: Radio / Tune In URL, paste the URL and confirm. Playback starts at once.
+    - Material skin: in the play queue's menu choose "Add URL to queue".
+
+    To keep the station, save it as a favorite: open the Favorites editor (the edit icon next to Favorites
+    in the Default web interface), choose "New Favorite", enter a name and the URL, and save.
+    Favorites are available on every player and can be assigned to presets.
+
+### How do I find a station's direct stream URL?
+
+:   - Look for the station in a radio directory plugin such as RadioNet (radio.net) or Radio Now Playing
+      (Settings / Plugins). Stations found there can be played and added to Favorites directly.
+    - Many stations list their stream URLs on their website, often under "listen with other players".
+    - Otherwise, open the station's web player in a desktop browser, open the developer tools (Network tab),
+      start playback and copy the URL of the audio request. Try it without the trailing `?...` parameters
+      first, as these are often tied to one browser session; some streams need them, so put them back
+      if the shortened URL fails.
+
+    A URL ending in `.m3u8` is an HLS stream. LMS does not play HLS by itself: install the PlayHLS plugin
+    and use the station's master playlist URL, so that the plugin can choose the best bitrate.
+
+### Why do TuneIn stations start with an advert, and how do I avoid it?
+
+:   Stations played through TuneIn get TuneIn's own intro or advert before the stream starts, and LMS cannot
+    remove it. Find the station's direct stream URL (see above) and save that as a favorite or preset instead
+    of the TuneIn entry: the stream then plays without TuneIn in between.
+
 ### Why is my frequently asked question not answered here?
 
 :   That is a good question.
