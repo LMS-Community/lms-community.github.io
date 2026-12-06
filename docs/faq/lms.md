@@ -190,6 +190,24 @@ title: Lyrion Music Server FAQ
     See [Software based players](../players-and-controllers/index.md#software-based-players) and
     [Applications](../extensions/applications/index.md) for links to these and more.
 
+### How do I make all tracks play at the same volume (ReplayGain)?
+
+:   LMS evens out loudness using ReplayGain tags in your files; it doesn't analyse the audio itself.
+    Add the tags with a ReplayGain scanner (see [ReplayGain tags](../medialibhelp/getting-the-most-out-of-metadata-in-lyrion.md#replaygain)),
+    rescan, and then turn it on for each player under Settings / Player / Audio /
+    Volume Adjustment/Replay Gain. It is off ("No Volume Adjustment") until you choose:
+
+    - *Track Gain*: every track plays equally loud.
+    - *Album Gain*: every album plays equally loud, keeping the differences between tracks within an album.
+    - *Smart Gain*: album gain while successive tracks are from the same album, track gain in a mixed playlist.
+
+    Tracks without ReplayGain tags get the *Default Adjustment for Local Tracks* (0 dB unless you change it).
+
+    Radio and other remote streams only ever get track gain. A stream that brings no gain value of its own
+    gets the *Default Adjustment for Remote Streams*, which is −5 dB unless you change it, so if radio
+    sounds quieter than your own music, raise that value. Some streaming-service plugins supply their own
+    gain values instead.
+
 ### Why is my frequently asked question not answered here?
 
 :   That is a good question.
