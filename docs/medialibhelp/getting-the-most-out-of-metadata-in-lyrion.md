@@ -107,6 +107,16 @@ Each format reader (the Slim/Formats code) only lists the raw tag names that nee
 
 Lyrion also supports user-defined roles that can be read from tags. Lyrion’s contributor system is extensible: beyond built-in roles like ARTIST, COMPOSER, or CONDUCTOR, you can enable custom contributor roles and feed them through metadata tags named after those roles. When the scanner encounters a tag that matches an enabled role (case-insensitive), it ingests the tagged values into the contributor tables just like the core roles, letting you browse, filter, or search by your own role names (eg. MASTERING ENGINEER, ARRANGER, LIBRETTIST, REMIXER etc.)
 
+### ReplayGain
+
+LMS reads ReplayGain tags but doesn't calculate them: write them with a ReplayGain 2.0 scanner, such as the one built into foobar2000, or rsgain. Rescan after changing the tags.
+
+- Scan each album as one album, so that all its tracks carry the same `REPLAYGAIN_ALBUM_GAIN` and `REPLAYGAIN_ALBUM_PEAK`. LMS keeps one album gain per album and updates it from each track it scans, so if the tracks disagree, the album gets whichever value was read last.
+- Gains are in dB, with or without the unit (`-9.56 dB` or `-9.56`); a decimal comma works too. An album gain that isn't a number is logged as an error and ignored.
+- MP3 files without ReplayGain tags fall back to `RVA2`/`RVAD` frames and to iTunes Sound Check (`iTunNORM`) data; MP4/M4A files fall back to Sound Check.
+
+The tags only change the volume once ReplayGain is turned on for the player: see [How do I make all tracks play at the same volume?](../faq/lms.md#how-do-i-make-all-tracks-play-at-the-same-volume-replaygain)
+
 ## Canonical tag keys (work across formats)
 
 If you write these tag names (case-insensitive), Lyrion will ingest them for all supported audio formats and store them under the same internal key.
