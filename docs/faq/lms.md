@@ -165,6 +165,8 @@ title: Lyrion Music Server FAQ
 
     - On the computer that runs LMS: install the *Local Player* plugin under Settings / Manage Plugins.
       It uses Squeezelite to play through that computer's audio output.
+    - In any web browser: install the *LyrionJS* plugin under Settings / Manage Plugins and open its page;
+      the browser then shows up as a player.
     - On a Windows PC: *Squeezelite-X* (Microsoft Store) or *WinSqueeze*.
     - On macOS: *LyrionPlay*, or *Fidelia* (paid).
     - On any system: *Squeezelite*, a command-line player.
