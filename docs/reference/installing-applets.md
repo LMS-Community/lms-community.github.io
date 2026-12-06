@@ -21,7 +21,7 @@ Installing an applet is a two step process.
 
 * You need to have a 'repository-URL' which points to a repository XML file. See [Repositories](repository-dev.md) for some existing respositories you can use. _You need to configure this on your Lyrion Music Server_.
 
-* On your SqueezeBox-Server (http://ServerName:9000) navigate to the settings-screen.
+* On your Lyrion Music Server (http://ServerName:9000) navigate to the settings-screen.
 * Select the 'Manage Plugins' tab
 * In the text input area next to 'Additional Repositories', put the repository-URL of your applet(s) and click 'Apply'. If you have more than repository URL add the first and click apply, and then a new text input area will be shown. Continue adding respository urls as required.
 
@@ -30,7 +30,7 @@ Installing an applet is a two step process.
 You need to configure this on your Squeezebox-Controller or SqueezePlay!
 
 * Navigate to Settings -> Advanced -> Applet Installer.
-* In this menu you should see each of the applets which Squeezebox-Server has installed together with its version.
+* In this menu you should see each of the applets which Lyrion Music Server has installed together with its version.
 * Select which applets you wish to install on the remote and then select Install. This will cause the applets to be downloaded and installed. After they are installed the SqueezeBox Controller will restart (on the SqueezePlay you will need to shut it down and restart it manually).
 * Once restarted the new applets should be available, normally under the Extras menu (but it depends on the applet)
 
