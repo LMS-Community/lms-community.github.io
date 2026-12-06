@@ -94,6 +94,16 @@ title: Lyrion Music Server FAQ
 
     Do not forget to reset the log levels after diagnosing an issue otherwise you risk filling up the storage if running on a system with limited capacity.
 
+### Why don't folders show artwork in Music Folder?
+
+:   My Music / Music Folder reads each folder from disk as you open it, so that it always shows what is on
+    disk right now. It shows artwork for the tracks in a folder, but not for the folders themselves: both
+    the Default web interface and Material show a plain folder icon there, and there is no setting to change this.
+
+    To browse with cover art, use the views built from the scanned tags instead, such as My Music / Albums
+    or My Music / Artists. These work best when the tags are consistent, for example the same Album Artist
+    spelling on every track of an album.
+
 ### Why do some podcasts or radio streams fail with "426 Upgrade Required"?
 
 :   Some podcast hosts and content delivery networks refuse requests made with the old HTTP/1.0 protocol
