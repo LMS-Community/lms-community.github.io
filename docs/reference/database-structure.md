@@ -13,7 +13,7 @@ Lyrion Music Server stores its data in a SQLite databases, though it is possible
 ## Databases
 
 - library.db - Database Library.
-- persist.db - Persistant Database Library, ie holds data which will survives a full clear and database rescan.
+- persist.db - Persistent Database Library, ie holds data which survives a full clear and database rescan.
 - artwork.db, cached.db, imgproxy.db - Database files used to cache specific data. They're simple key/value stores.
 
 ## Main tables library.db
