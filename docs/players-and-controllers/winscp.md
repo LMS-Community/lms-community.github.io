@@ -18,7 +18,7 @@ This is the method to transfer a opml file but it demonstrates the general proce
 
 * Both the Windows computer and the Raspberry Pi have to be on the same network.
 
-* On the Windows computer make a new folder on the desktop and paste the favourites.opml inside
+* On the Windows computer make a new folder on the desktop and paste the favorites.opml inside
 
 !!! tip
     When one starts WinSCP for the first time one is given the option to start in two different modes; we recommend the one that gives two panes side by side.
@@ -57,7 +57,7 @@ The one on the left is the Windows computer you are using and the one on the rig
 
 ![](assets/winscp/4-winscp.png)
 
-And this is where we go; one can either overwrite or rename the existing `favourite.opml` to `oldfavourite.opml` (I choose the latter; right click on the folder and click on rename from the dropdown).
+And this is where we go; one can either overwrite or rename the existing `favorites.opml` to `oldfavorites.opml` (I choose the latter; right click on the folder and click on rename from the dropdown).
 
 ![](assets/winscp/5-winscp.png)
 
