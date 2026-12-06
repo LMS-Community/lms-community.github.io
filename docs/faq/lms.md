@@ -112,19 +112,23 @@ title: Lyrion Music Server FAQ
 
 ### Can I use LMS when I'm away from home?
 
-:   Yes, but don't open LMS's ports (9000 TCP and 3483 TCP/UDP) on your router. LMS isn't built to face
-    the internet: its web interface uses plain HTTP, and the optional Password Protection uses HTTP Basic
-    authentication, so the username and password travel unencrypted. Without it, anyone who reaches LMS
-    can control your players and library.
+:   Yes. The safe way is a VPN into your home network. Don't open LMS's ports (9000 TCP and
+    3483 TCP/UDP) on your router.
 
-    Connect to your home network through a VPN instead, such as WireGuard, Tailscale or OpenVPN; many
-    routers and NAS devices offer one. Your phone or laptop then reaches LMS at its home address, as if
-    you were at home. A Squeezebox Radio or Touch can join a VPN too: see the
+    LMS isn't built to be reached from the internet. Its web interface uses plain HTTP, which is not
+    encrypted. The *Password Protection* setting is optional, and without it anyone who reaches LMS can
+    control your players and library. With it, the username and password still travel unencrypted,
+    because it uses HTTP Basic authentication.
+
+    A VPN connects your phone or laptop securely to your home network. WireGuard, Tailscale and OpenVPN
+    are common choices, and many routers and NAS devices have one built in. Your phone or laptop then
+    reaches LMS at the same address as at home. A Squeezebox Radio or Touch can join a VPN too: see the
     [OpenVPN guide](../getting-started/advanced-guide-openvpn.md).
 
-    If you do expose LMS, at least turn on Password Protection and Block Incoming Connections, with a short
-    list of Allowed IP Addresses, under Settings / Advanced / Security. The IP blocking covers the web
-    interface and the CLI. Put an HTTPS reverse proxy in front as well.
+    If you open the ports anyway, go to Settings / Advanced / Security and at least turn on
+    *Password Protection* and *Block Incoming Connections*. Keep the list of *Allowed IP Addresses* short.
+    *Block Incoming Connections* covers the web interface and the command-line interface (CLI). Also put
+    a reverse proxy with HTTPS in front of LMS, so that the connection and the password are encrypted.
 
 ### Why don't folders show artwork in Music Folder?
 
