@@ -9,8 +9,8 @@ title: Lyrion Music Server FAQ
     They are often plain text files (and in the case of LMS and related applications, they are almost always plain text).
 
     The level of detail held within the log records is often configurable - with the default level usually only showing detected errors.
-    Increasing the log level usually results in more details being reccorded.
-    The highest level of logging tends to be very verbose and is typically only used for short periods due to the amount of space conmsumed to store the data.
+    Increasing the log level usually results in more details being recorded.
+    The highest level of logging tends to be very verbose and is typically only used for short periods due to the amount of space consumed to store the data.
 
     Log data is usually automatically "rolled over" with the result that old information is discarded. This is to try to prevent storage space becoming full.
 
@@ -79,12 +79,12 @@ title: Lyrion Music Server FAQ
     Changing the logging level often requires a restart of the application - although not in the case of LMS.
 
 - LMS:
-    From the LMS web interface you can change the loging level for many different components.
+    From the LMS web interface you can change the logging level for many different components.
     To access the log level settings go to:
     "Default" interface: bottom right Settings / Advanced / Logging
     "Material" interface: top left menu selector (hamburger) / Server (bottom of list) / Logging
 
-    Each item has a setting with an ascending level of detail - Fatal, Error, Warn, Info, Debug
+    Each item has a setting with an ascending level of detail - Off, Fatal, Error, Warn, Info, Debug
     Setting to Warn will include Fatal, Error and Warn levels
 
     There is an additional setting shown at the top of the page that can be useful.
