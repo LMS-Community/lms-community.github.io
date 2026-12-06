@@ -598,8 +598,8 @@ Results returned as two blocks.
 || name | Player name. Equivalent to `player name <playerindex|playerid> ?`. |
 || seq_no | *Not clear what this is.* |
 || model | Player model. Values like `squeezebox3`, `baby`, `squeezelite`. Equivalent to `player model <playerindex|playerid> ?`. |
-|| modelname | Model name, values like `Squeezebox Classic`, `Squeeezebox Radio`, `Squeezelite-X`. |
-|| power | Indicatess if player is powered on. Returns 1 for True, 0 for False. Equivalent to `<playerid> power ?`. |
+|| modelname | Model name, values like `Squeezebox Classic`, `Squeezebox Radio`, `Squeezelite-X`. |
+|| power | Indicates if player is powered on. Returns 1 for True, 0 for False. Equivalent to `<playerid> power ?`. |
 || isplaying | Indicates if player currently playing. Returns 1 for True, 0 for False. |
 || displaytype | Player display type. Not returned for streaming connections. Equivalent to `player displaytype <playerindex|playerid> ?`. |
 || isplayer | Whether a player is a known player model. Will return 0 for streaming connections. Equivalent to `player isplayer <playerindex|playerid> ?`. |
