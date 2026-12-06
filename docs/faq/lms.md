@@ -110,6 +110,22 @@ title: Lyrion Music Server FAQ
 
     Do not forget to reset the log levels after diagnosing an issue otherwise you risk filling up the storage if running on a system with limited capacity.
 
+### Can I use LMS when I'm away from home?
+
+:   Yes, but don't open LMS's ports (9000 TCP and 3483 TCP/UDP) on your router. LMS isn't built to face
+    the internet: its web interface uses plain HTTP, and the optional Password Protection uses HTTP Basic
+    authentication, so the username and password travel unencrypted. Without it, anyone who reaches LMS
+    can control your players and library.
+
+    Connect to your home network through a VPN instead, such as WireGuard, Tailscale or OpenVPN; many
+    routers and NAS devices offer one. Your phone or laptop then reaches LMS at its home address, as if
+    you were at home. A Squeezebox Radio or Touch can join a VPN too: see the
+    [OpenVPN guide](../getting-started/advanced-guide-openvpn.md).
+
+    If you do expose LMS, at least turn on Password Protection and Block Incoming Connections, with a short
+    list of Allowed IP Addresses, under Settings / Advanced / Security. The IP blocking covers the web
+    interface and the CLI. Put an HTTPS reverse proxy in front as well.
+
 ### Why don't folders show artwork in Music Folder?
 
 :   My Music / Music Folder reads each folder from disk as you open it, so that it always shows what is on
