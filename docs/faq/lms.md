@@ -140,6 +140,30 @@ title: Lyrion Music Server FAQ
     or My Music / Artists. These work best when the tags are consistent, for example the same Album Artist
     spelling on every track of an album.
 
+### Why is one album shown as several albums?
+
+:   LMS groups tracks into an album by their *Album* tag, but it also compares a few other tags and the
+    folder. Tracks end up in the same album only when all of these are true:
+
+    - The album title is identical on every track, including capitals and punctuation. Spaces at the
+      start or end are ignored.
+    - If the tracks are in more than one folder, such as `CD1` and `CD2`: every track has a disc number
+      and total discs (`DISCNUMBER`, `DISCTOTAL`), and all tracks have the same album artist. Otherwise
+      each folder becomes an album of its own.
+    - The MusicBrainz album ID and the compilation flag are the same on all tracks that have them.
+
+    Different track artists do not split an album.
+
+    To find the odd track, select all the album's tracks in a tag editor and look for fields whose values
+    differ (Mp3tag shows `<keep>` for those).
+
+    After fixing the tags, run *Clear library and rescan everything* under Settings / Basic Settings.
+    A scan for new and changed files only moves a track to another album when its album title has
+    changed, so it is not enough for the other fixes.
+
+    If each disc of a multi-disc set is shown as its own album, check *Group Discs* under
+    Settings / My Music. The default is *Treat multi-disc sets as a single album*.
+
 ### Why do some podcasts or radio streams fail with "426 Upgrade Required"?
 
 :   Some podcast hosts and content delivery networks refuse requests made with the old HTTP/1.0 protocol
