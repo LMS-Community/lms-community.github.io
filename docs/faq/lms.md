@@ -244,8 +244,9 @@ title: Lyrion Music Server FAQ
     LMS does not see a new or changed playlist file until it rescans. Under Settings / Basic Settings, choose
     *Only rescan playlists* in the *Rescan Media Library* list and click *Rescan*.
 
-    Playlists saved by LMS have an `#EXTURL:` line above each track. LMS uses that line and ignores the path
-    below it, so if you change a path, change or remove its `#EXTURL:` line as well.
+    Playlists saved by LMS have an `#EXTURL:` line above each track. LMS plays the file that line points to
+    and only uses the path below it when that file is missing. So if you change a path while the old file
+    still exists, change or remove its `#EXTURL:` line as well.
 
 ### Why is my playlist empty?
 
@@ -254,10 +255,10 @@ title: Lyrion Music Server FAQ
     - The tracks aren't at the paths in the file. LMS skips every line whose file it can't find. This can
       empty a playlist after you move your music to another disk or share, or when the playlist was made on
       a computer that sees the music under a different path. Fix the paths with search and replace in a text
-      editor, in the `#EXTURL:` lines too (they write spaces as `%20`). Then rescan the playlists.
+      editor, then rescan the playlists.
       Paths relative to a music folder keep working after the next move.
 
-    Each skipped line is reported in the logs (Settings / Information) with "doesn't exist on disk - skipping!".
+    Each skipped line is reported in the scanner log (Settings / Information) with "doesn't exist on disk - skipping!".
 
 ### Why can't I save a playlist?
 
