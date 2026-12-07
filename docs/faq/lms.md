@@ -164,6 +164,28 @@ title: Lyrion Music Server FAQ
     If each disc of a multi-disc set is shown as its own album, check *Group Discs* under
     Settings / My Music. The default is *Treat multi-disc sets as a single album*.
 
+### Why is my album listed under "Various Artists"?
+
+:   LMS makes an album a compilation, and lists it under *Various Artists*, when the album has no album
+    artist (`ALBUMARTIST`) and its tracks have different artists. One track with an extra artist, such as
+    a featured artist in its own `ARTIST` tag, is enough.
+
+    This automatic check misses some albums (a two-track album, for example), so tags are the reliable way
+    to decide. Set them on every track of the album:
+
+    - To list the album under one artist, set the same `ALBUMARTIST` on every track.
+    - To make the album a compilation, set `COMPILATION` to `1` and leave `ALBUMARTIST` empty.
+
+    Setting `COMPILATION` to `0` also stops the album being a compilation, but without an album artist
+    LMS then lists it under one of the track artists, so set an album artist too.
+
+    After changing these tags, run *Clear library and rescan everything* under Settings / Basic Settings.
+    A scan for new and changed files is not enough: it can leave an album under *Various Artists*, or move
+    it there, even when its tags say otherwise.
+
+    To change the *Various Artists* name in the artist list, for example to "(compilation)", go to
+    Settings / My Music.
+
 ### Why do some podcasts or radio streams fail with "426 Upgrade Required"?
 
 :   Some podcast hosts and content delivery networks refuse requests made with the old HTTP/1.0 protocol
