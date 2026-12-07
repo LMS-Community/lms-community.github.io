@@ -228,6 +228,45 @@ title: Lyrion Music Server FAQ
     sounds quieter than your own music, raise that value. Some streaming-service plugins supply their own
     gain values.
 
+### How do I make or edit a playlist file?
+
+:   LMS reads `.m3u` playlists from the *Playlists Folder* set under Settings / Basic Settings. The simplest
+    playlist is a text file with one track per line:
+
+    ```
+    /music/David Bowie/ChangesBowie/01 Space Oddity.mp3
+    David Bowie/ChangesBowie/03 Changes.mp3
+    ```
+
+    A line can hold a full path, a path relative to the folder the playlist is in, or a path relative to one
+    of your music folders. Stream URLs work too. A `#EXTM3U` header is not needed.
+
+    LMS does not see a new or changed playlist file until it rescans. Under Settings / Basic Settings, choose
+    *Only rescan playlists* in the *Rescan Media Library* list and click *Rescan*.
+
+    Playlists saved by LMS have an `#EXTURL:` line above each track. LMS uses that line and ignores the path
+    below it, so if you change a path, change or remove its `#EXTURL:` line as well.
+
+### Why is my playlist empty?
+
+:   - LMS hasn't rescanned the playlist since you made or edited it. Run *Only rescan playlists* under
+      Settings / Basic Settings.
+    - The tracks aren't at the paths in the file. LMS skips every line whose file it can't find. This can
+      empty a playlist after you move your music to another disk or share, or when the playlist was made on
+      a computer that sees the music under a different path. Fix the paths with search and replace in a text
+      editor, in the `#EXTURL:` lines too (they write spaces as `%20`). Then rescan the playlists.
+      Paths relative to a music folder keep working after the next move.
+
+    Each skipped line is reported in the logs (Settings / Information) with "doesn't exist on disk - skipping!".
+
+### Why can't I save a playlist?
+
+:   LMS saves playlists as `.m3u` files in the *Playlists Folder*. Set one under Settings / Basic Settings
+    and make sure LMS has permission to write to it. Without a Playlists Folder, the Default web interface
+    shows no *Save* button for the current playlist. The button is also hidden while a scan is running.
+
+    Deleting a saved playlist in LMS also deletes its file from the *Playlists Folder*.
+
 ### Why is my frequently asked question not answered here?
 
 :   That is a good question.
