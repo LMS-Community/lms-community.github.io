@@ -195,6 +195,20 @@ title: Lyrion Music Server FAQ
     remove it. Find the station's direct stream URL (see above) and save that as a favorite or preset instead
     of the TuneIn entry: the stream then plays without TuneIn in between.
 
+### How do I give a favorite radio station its own logo?
+
+:   Enter the web address (URL) of an image as the favorite's icon. It must be a full `http://` or
+    `https://` URL, such as the logo on the station's website.
+
+    - Default web interface: open the Favorites editor (the edit icon next to *Favorites*) and click the
+      edit icon of the favorite. Paste the image URL into the third box, after the name and the stream
+      URL, then click *Save*.
+    - Material skin: choose *Edit* in the favorite's menu and paste the image URL into *Icon*.
+
+    LMS cannot upload images. Keep your own logos on a web server you control, such as a NAS, not in
+    LMS's own program folders: the next LMS update may delete them there, and on piCorePlayer those
+    folders are read-only.
+
 ### How do I play music on my computer?
 
 :   Install a software player on the computer; it then shows up in LMS like any other player.
