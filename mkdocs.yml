@@ -191,4 +191,7 @@ nav:
     - Players:
       - Classic/Boom/Transporter Graphics: reference/ip3k-graphics.md
   - FAQ:
-    - Lyrion Music Server: faq/lms.md
+    - General: faq/lms.md
+    - Logs: faq/logs.md
+    - Internet radio & podcasts: faq/radio.md
+    - Local music & library: faq/local-music.md
