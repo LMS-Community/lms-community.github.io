@@ -105,7 +105,9 @@ title: "Lyrion Music Server FAQ: Internet radio & podcasts"
     - Check that the URL is complete. Web pages and forum posts often shorten long addresses with "…",
       and a URL copied from there will not work.
     - If the URL ends in `.m3u` or `.pls`, it is a playlist file. Open it in a text editor: it lists the
-      actual stream URLs, and you can try each of them directly.
+      actual stream URLs, and you can try each of them directly. A URL ending in `.m3u8` is different:
+      it is an HLS stream, which LMS plays only with the PlayHLS plugin (see "How do I find a station's
+      direct stream URL?").
     - Give slow stations more time. By default LMS waits 15 seconds for a station to answer. Raise
       *Radio Station Timeout* in *Settings / Advanced / Network* to 30 seconds and try again.
     - The station may be blocking you. Some stations only stream to listeners in their own country.
