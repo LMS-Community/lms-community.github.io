@@ -52,11 +52,68 @@ title: "Lyrion Music Server FAQ: Internet radio & podcasts"
     A URL ending in `.m3u8` is an HLS stream. LMS does not play HLS by itself: install the PlayHLS plugin
     and use the station's master playlist URL, so that the plugin can choose the best bitrate.
 
+### Where is TuneIn in LMS, and do I need a TuneIn account?
+
+:   TuneIn is built into LMS as the *Radio* menu, so there is nothing to install, and you won't find it
+    under *My Apps*. Most items in the *Radio* menu come from TuneIn's station directory: *Local Radio*,
+    *Music*, *Sports*, *News*, *Talk*, *By Location*, *By Language*, *Podcasts* and *Search TuneIn*.
+    Radio plugins you have installed, such as RadioNet or Radio Now Playing, add their own items to the
+    same menu.
+
+    You don't need a TuneIn account. If you have one, enter your TuneIn username in
+    *Settings / Advanced / TuneIn Radio*. LMS doesn't ask for a password. The stations you saved in your
+    TuneIn account then show up under *Radio / My Presets*.
+
+    LMS only reads that list: it cannot save stations to your TuneIn account. To keep a station you found
+    in LMS, add it to *Favorites*. This works from *My Presets* and from anywhere else in the *Radio* menu.
+    Favorites are stored by LMS itself and are available on every player.
+
 ### Why do TuneIn stations start with an advert, and how do I avoid it?
 
 :   Stations played through TuneIn get TuneIn's own intro or advert before the stream starts, and LMS cannot
     remove it. Find the station's direct stream URL (see above) and save that as a favorite or preset instead
     of the TuneIn entry: the stream then plays without TuneIn in between.
+
+### Can older Squeezebox players play HTTPS streams?
+
+:   Yes. Older players such as the Squeezebox Classic, Boom, Receiver and Transporter cannot open
+    `https://` connections themselves, but they don't have to: LMS fetches the stream and passes it on
+    to the player. This works for radio stations and podcasts, and you don't need a separate relay or proxy.
+
+    So when an `https://` stream doesn't play on one of these players, look at the LMS server, not at
+    the player:
+
+    - Check *Settings / Information*. It shows the version of `IO::Socket::SSL`, which LMS uses for HTTPS.
+      If it says "unknown", this LMS installation cannot play HTTPS streams at all.
+    - Update LMS and the operating system it runs on. Many stations today refuse connections from
+      old TLS libraries.
+    - Try the same address with `http://` in place of `https://`. Many stations still offer both.
+    - If server.log shows a certificate error and nothing else helps, you can switch off certificate
+      checks with *Insecure HTTPS* in *Settings / Advanced / Security*. LMS discourages this setting,
+      so use it only as a last resort.
+
+### Why won't a radio station play?
+
+:   Most often the cause is the station, not LMS. Check these in turn:
+
+    - Try the stream URL in another player, such as VLC. If it fails there too, the station is the
+      problem, and LMS can't fix it.
+    - Check that the URL is still right. Stations change their stream addresses, move from `http://` to
+      `https://` or change format, so a favorite that played for years can stop from one day to the next.
+      Look up the station's current URL (see "How do I find a station's direct stream URL?" above), then
+      edit the favorite or create it again.
+    - Check that the URL is complete. Web pages and forum posts often shorten long addresses with "…",
+      and a URL copied from there will not work.
+    - If the URL ends in `.m3u` or `.pls`, it is a playlist file. Open it in a text editor: it lists the
+      actual stream URLs, and you can try each of them directly.
+    - Give slow stations more time. By default LMS waits 15 seconds for a station to answer. Raise
+      *Radio Station Timeout* in *Settings / Advanced / Network* to 30 seconds and try again.
+    - The station may be blocking you. Some stations only stream to listeners in their own country.
+      server.log then shows "Can't connect to remote server" followed by "403 Forbidden".
+    - For `https://` URLs, see "Can older Squeezebox players play HTTPS streams?" above.
+
+    If the station still doesn't play, go to *Settings / Advanced / Logging*, choose the *Internet Radio*
+    log set, play the station again and read server.log. The [Logs FAQ](logs.md) explains how.
 
 ### How do I give a favorite radio station its own logo?
 
