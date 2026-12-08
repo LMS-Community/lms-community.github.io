@@ -192,6 +192,6 @@ nav:
       - Classic/Boom/Transporter Graphics: reference/ip3k-graphics.md
   - FAQ:
     - General: faq/lms.md
-    - Logs: faq/logs.md
-    - Internet radio & podcasts: faq/radio.md
     - Local music & library: faq/local-music.md
+    - Internet radio & podcasts: faq/radio.md
+    - Logs: faq/logs.md
