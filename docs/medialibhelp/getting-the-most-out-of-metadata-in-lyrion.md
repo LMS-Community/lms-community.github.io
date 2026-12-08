@@ -115,7 +115,7 @@ LMS reads ReplayGain tags but doesn't calculate them. Write them with a ReplayGa
 - Gain values are in dB. The unit is optional (`-9.56 dB` or `-9.56`), and a decimal comma is accepted. An album gain that isn't a number is logged as an error and ignored.
 - MP3 files without ReplayGain tags fall back to `RVA2`/`RVAD` frames and iTunes Sound Check (`iTunNORM`) data; MP4/M4A files fall back to Sound Check.
 
-The tags have no effect until volume adjustment is turned on for the player: see [How do I make all tracks play at the same volume?](../faq/lms.md#how-do-i-make-all-tracks-play-at-the-same-volume-replaygain)
+The tags have no effect until volume adjustment is turned on for the player: see [How do I make all tracks play at the same volume?](../faq/local-music.md#how-do-i-make-all-tracks-play-at-the-same-volume-replaygain)
 
 ## Canonical tag keys (work across formats)
 
