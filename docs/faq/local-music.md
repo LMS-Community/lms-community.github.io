@@ -61,6 +61,110 @@ title: "Lyrion Music Server FAQ: Local music & library"
     To change the *Various Artists* name in the artist list, for example to "(compilation)", go to
     Settings / My Music.
 
+### Which rescan should I use?
+
+:   Go to Settings / Basic Settings and find *Rescan Music Library* (*Rescan Media Library* before
+    LMS 9.2). It has three choices, four with the *Online Music Library Integration* plugin enabled. Pick
+    one and click *Rescan*.
+
+    - *Look for new and changed media files*: use this after adding, changing or deleting music. It reads
+      only the files that are new or have changed since the last scan, and removes tracks whose files are
+      gone.
+    - *Clear library and rescan everything*: use this when the library still looks wrong after you fixed
+      the tags. It empties the library and reads every file again. Some changes are only picked up this
+      way, such as an album's artist or an artist's sort name. A large library can take more than an hour.
+    - *Only rescan playlists*: reads the playlist files again.
+    - *Only rescan online music library*: reads your online music library again, the music you saved at
+      your music services. Your music files are not scanned.
+
+    To scan a single music folder, click the *Rescan* button next to it under *Music Folders*.
+
+    Play counts and ratings are kept either way.
+
+### Why are some of my files or folders missing from the library?
+
+:   First browse My Music / Music Folder down to the missing folder. It shows what LMS can see on disk
+    right now.
+
+    If the folder is missing or empty there, LMS can't read it. On Linux, LMS runs as its own user
+    (`squeezeboxserver` with the Debian and Ubuntu packages). That user needs read access to every file.
+    To open a folder, it also needs the `x` permission on that folder. Fix the permissions from the top
+    of the music folder down.
+
+    Other things to check:
+
+    - Music on a USB or other external drive. The drive letter or mount point can change when the drive
+      is reconnected, so check that its path is still listed under Settings / Basic Settings /
+      *Music Folders* (*Media Folders* before LMS 9.2). If a scan runs while the drive is unplugged, LMS
+      finds an empty folder and removes those tracks. To get them back, reconnect the drive and run
+      *Look for new and changed media files*. Their play counts and ratings come back too. On Linux,
+      mount the drive at a fixed place in `/etc/fstab` rather than relying on auto-mount.
+    - Accents or other alphabets in file names. On Windows, LMS can only open file names that fit the
+      Windows code page. Letters such as č may fail on a Western European Windows. Rename such files and
+      folders with plain letters and keep the accents in the tags. On Linux, run LMS with a UTF-8 locale
+      (the Debian and Ubuntu packages do) and mount network shares with `iocharset=utf8`.
+    - Downloads still in a `.zip` file. LMS doesn't read inside zip files, so unpack them first.
+
+    If the folder shows up in Music Folder but its tracks are not in the library, check the scanner log:
+
+    1. Go to Settings / Advanced / Logging and choose *Media Scanner* in the list at the top.
+    2. Run *Look for new and changed media files*.
+    3. Look for the missing files in the scanner log (Settings / Information).
+
+### Why does the same artist appear more than once?
+
+:   LMS uses artist names exactly as they are tagged. It doesn't merge different spellings: "a-ha" and
+    "A-Ha" are two artists, and so are a name with accents and the same name without them.
+
+    To fix this, use a tag editor to make the name the same on every track. Then run
+    *Clear library and rescan everything*.
+
+    Also look for tags that hold two names in one field, such as `Artist A; Artist B`. LMS splits a tag
+    into separate artists only at the characters listed in *Separator for Multiple Items in Tags* under
+    Settings / Advanced / Formatting.
+
+### Why is an artist sorted under the wrong letter?
+
+:   There are two things to check.
+
+    - Leading articles. LMS skips them when sorting, so "Les Paul" sorts under P. The skipped words are
+      listed in *Articles to Ignore When Sorting* under Settings / My Music. The default list is
+      "The El La Los Las Le Les". Remove an article from the list if you don't want this. Changing the
+      list starts a rescan.
+    - Sort tags. When a track has an `ARTISTSORT` or `ALBUMARTISTSORT` tag, LMS sorts the artist by it.
+      In MP3 files these tags are `TSOP` and `TSO2`. `MUSICBRAINZ_SORTNAME` counts as `ARTISTSORT`.
+      LMS keeps one sort name per artist. So a single track with a different sort tag, for example on a
+      compilation, can move all of that artist's albums. Find that track and fix or remove the tag.
+
+    After changing sort tags, run *Clear library and rescan everything*. This is needed because LMS
+    doesn't reset an artist's sort name when you remove the sort tag.
+
+### How do I delete music from the library?
+
+:   There is no delete button in LMS. LMS only reads your music: it never deletes, moves or retags files.
+    Many installs give LMS read access only, so the music folder may look read-only to it.
+
+    To remove an album or a track:
+
+    1. Find its files. *More Info* on a track shows its *Location*.
+    2. Delete or move the files with your own file manager.
+    3. Run *Look for new and changed media files*.
+
+    The scan removes the missing tracks, and an album disappears with its last track. If an empty album
+    entry stays behind, run *Clear library and rescan everything*.
+
+    To add music, copy it into one of your music folders the same way and make sure LMS can read it.
+
+### How do I hide lossy duplicates when I have a lossless copy?
+
+:   Go to Settings / Advanced / Additional Browse Modes and tick *Hide lossy duplicates if lossless
+    track is available*. This doesn't hide anything by itself: it creates a library view of that name.
+    Choose that view for the player, or in Material choose it as the library in the browse view.
+
+    In that view, a lossy track is hidden when a lossless track with the same title, main artist, track
+    number, year and album title exists. Both copies need a track number; tracks without one are never
+    matched. Before LMS 9.2 the album title is not compared.
+
 ## Playback and playlists
 
 ### How do I play music on my computer?
@@ -110,7 +214,8 @@ title: "Lyrion Music Server FAQ: Local music & library"
     of your music folders. Stream URLs work too. A `#EXTM3U` header is not needed.
 
     LMS does not see a new or changed playlist file until it rescans. Under Settings / Basic Settings, choose
-    *Only rescan playlists* in the *Rescan Media Library* list and click *Rescan*.
+    *Only rescan playlists* in the *Rescan Music Library* list (*Rescan Media Library* before
+    LMS 9.2) and click *Rescan*.
 
     Playlists saved by LMS have an `#EXTURL:` line above each track. LMS plays the file that line points to
     and only uses the path below it when that file is missing. So if you change a path while the old file
