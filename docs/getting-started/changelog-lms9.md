@@ -31,7 +31,9 @@
 	- Allow a plugin to provide custom bitrate/sample size handling by providing a Slim::Player::Song::handleSampleAndBitrate() method.
 	- The plugin manager now shows a warning about the potential security implications of installing third-party plugins on first access.
 	- Try to fix a few memory leaks in various places.
+	- Updated Chinese translation - thanks @pchun9527!
 	- Updated French translation - thanks @Franck-Berry!
+	- Updated Slovak translation - thanks @majko96!
 	- Updated Swedish translation - thanks @JohanSaaw!
 	- [#1548](https://github.com/LMS-Community/slimserver/pull/1548) \- Updated Czech translation (@mipa87)
 	- [#1549](https://github.com/LMS-Community/slimserver/pull/1549) \- Update CODE2000 font to 1.176 (@mipa87)
@@ -42,6 +44,7 @@
 	- [#1620](https://github.com/LMS-Community/slimserver/pull/1620) \- Add current track's technical information to status query (@SamInPgh)
 	- [#1638](https://github.com/LMS-Community/slimserver/pull/1638) \- MUSICBRAINZ\_TRACKID is not unique, so use MUSICBRAINZ\_RELEASETRACKID if present. (@darrel-k, @mikes)
 	- [#1644](https://github.com/LMS-Community/slimserver/issues/1644) \- Improve check for writable folder, use more robust File::Copy::move() rather than rename().
+	- [#1750](https://github.com/LMS-Community/slimserver/pull/1750) \- Don't parse a saved playlist once per remote track (@stiefenm)
 
 - Platform Support:
 
@@ -85,6 +88,12 @@
 	- [#1722](https://github.com/LMS-Community/slimserver/pull/1722) \- Fix for smart crossfade not working across albums (@oreillymj)
 	- [#1735](https://github.com/LMS-Community/slimserver/pull/1735) \- don't unescape a remote URL because of an escaped URL in its query
 	- [#1736](https://github.com/LMS-Community/slimserver/pull/1736) \- Podcasts: don't split an episode title containing " - " into artist and title (@arakeis)
+	- [#1738](https://github.com/LMS-Community/slimserver/pull/1738) \- Don't let a next track that failed to resolve block the queue (@oreillymj)
+	- [#1760](https://github.com/LMS-Community/slimserver/issues/1760) \- BMF tries to parse a FLAC file as ASX playlist, flooding the log file
+	- [#1761](https://github.com/LMS-Community/slimserver/pull/1761) \- Keep a saved playlist's #CURTRACK line when editing it (@LarsSimonsen)
+	- [#1764](https://github.com/LMS-Community/slimserver/pull/1764) \- Fix 100% CPU loop in RemoteStream::syswrite on socket errors (@PioteruR)
+	- [#1768](https://github.com/LMS-Community/slimserver/pull/1768) \- Decode file names as UTF-8 when LC\_CTYPE is not set (@pchun9527)
+	- [#1773](https://github.com/LMS-Community/slimserver/pull/1773) \- Lossless preferred library: compare the album title of the lossless track (@LarsSimonsen)
 
 - Other:
 
