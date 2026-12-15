@@ -274,9 +274,78 @@ title: "Lyrion Music Server FAQ: Local music & library"
     192 kHz and waits 1000 ms; `-r :1000` sets only the delay
     (see the [Squeezelite manual](../players-and-controllers/squeezelite-manpage.md)).
 
+### How do I keep a Random Mix playing?
+
+:   You don't have to do anything: *Add new items when old ones finish* is on by default, so Random Mix adds new
+    tracks to the queue as old ones finish. The setting is on the Random Mix page (under My Music), together with
+    how many upcoming and recently played songs Now Playing shows. These settings apply to all players.
+
+    Starting a mix with *Play* replaces the current queue; *Add* adds the mix to the end of it.
+
+    *Don't Stop The Music* is a different feature: a setting for each player that adds more music when the queue
+    ends, whatever you played. It can use a Random Mix as its source.
+
+### Does it matter whether I tick all genres or none in Random Mix?
+
+:   No. With every genre ticked, or with none ticked, Random Mix doesn't filter by genre at all.
+
+    A track is included when at least one of its genres is ticked. If you untick Jazz, tracks tagged only Jazz are
+    left out, but a track tagged Rock and Jazz still plays as long as Rock is ticked.
+
+    LMS remembers the genres you unticked, not the ones you ticked, so a genre that is new to your library is
+    included until you untick it.
+
+### How do I make a Random Mix from only part of my library?
+
+:   Use a library view. To make one, open Advanced Search (the link next to Search), search for the tracks you want,
+    and save the result with *Save as* … *As Library View*. Then choose that view under *Use library view* on the
+    Random Mix page.
+
+    For example, for a mix of online tracks only, set *Path* to "starts with" the service's prefix, such as `qobuz:`.
+    The *Audiobooks* and *All Music without Audiobooks* views (see "How do I play audiobooks?") work the same way.
+
+### How do I put a Random Mix on a preset or favorite?
+
+:   Make a favorite with a `randomplay://` URL: in the Favorites editor, choose "New Favorite", give it a name and
+    enter the URL. Favorites can then be assigned to presets.
+
+    - `randomplay://track` plays a song mix. Instead of `track` you can use `album`, `contributor`, `year` or
+      `work`.
+    - `randomplay://track?genres=Rock,Blues` plays a song mix from those genres. Separate genre names with commas.
+    - `randomplay://track?dontContinue=1` plays one set of songs and adds no more when they finish.
+
+    `genres` and `dontContinue` are the only options: you can't filter by artist or leave a genre out. For mixes
+    like that, look at the Dynamic Playlists plugin.
+
+### How do I shuffle?
+
+:   On the remote, press *Shuffle*. Each press moves to the next mode: off, by song, by album. Holding *Shuffle*
+    starts a Random Mix instead.
+
+### How do I play audiobooks?
+
+:   Audiobooks play like any other music. To keep them apart from your music, go to Settings / Advanced /
+    Additional Browse Modes and tick "Create an Audiobooks library view and a view without audio books based on the
+    following genres:". The default list is Audiobook, Audiobooks, Spoken, Speech, Comedy, Spoken & Audio, Books &
+    Spoken, Cabaret, Humour and Podcast; change it to match the genre tags in your files.
+
+    You then get two library views, *Audiobooks* and *All Music without Audiobooks*, and two new menus,
+    *Audiobooks* and *Authors*.
+
+    The Bookmarks plugin (Settings / Manage Plugins) is useful for audiobooks and radio dramas.
+
+### Why do I only see 50 tracks, and how long can the queue be?
+
+:   These are two different settings. *Items Per Page* under Settings / Interface sets how many items a list shows
+    on one page; the default is 50. Raise it to see more on one page.
+
+    *Maximum Playlist Length* under Settings / Advanced / Performance sets how many tracks the queue can hold: 2500
+    by default, or 500 on Linux computers with little memory, and at least 10. When you add tracks to a full queue,
+    LMS first removes tracks that have already played, then adds as many of the new ones as fit.
+
 ### How do I make or edit a playlist file?
 
-:   LMS reads `.m3u` playlists from the *Playlists Folder* set under Settings / Basic Settings. The simplest
+:   LMS reads `.m3u` playlists from the *Playlist Folder* set under Settings / Basic Settings. The simplest
     playlist is a text file with one track per line:
 
     ```
@@ -309,8 +378,36 @@ title: "Lyrion Music Server FAQ: Local music & library"
 
 ### Why can't I save a playlist?
 
-:   LMS saves playlists as `.m3u` files in the *Playlists Folder*. Set one under Settings / Basic Settings
-    and make sure LMS has permission to write to it. Without a Playlists Folder, the Default web interface
+:   LMS saves playlists as `.m3u` files in the *Playlist Folder*. Set one under Settings / Basic Settings
+    and make sure LMS has permission to write to it. Without a Playlist Folder, the Default web interface
     shows no *Save* button for the current playlist. The button is also hidden while a scan is running.
 
-    Deleting a saved playlist in LMS also deletes its file from the *Playlists Folder*.
+    Deleting a saved playlist in LMS also deletes its file from the *Playlist Folder*.
+
+### Why does a saved playlist lose its place when I edit it?
+
+:   When you save the queue as a playlist, LMS writes the position of the playing track into the file, in a
+    `#CURTRACK` line. Since LMS 9.2, editing the saved playlist keeps that line.
+
+    Older versions remove it when you add, remove or move a track in the saved playlist. There, load the playlist,
+    make the change in the queue, and save the queue under the same name: LMS then writes the position again.
+
+### What are the clientplaylist files in the prefs folder?
+
+:   Each `clientplaylist_<player>.m3u` file holds the queue of one player, named after the player's MAC address
+    without colons. LMS writes it when the queue changes, except while a Random Mix is playing, and loads it when
+    the player starts, unless the player is synced with another one. This is the *Maintain Client Playlists*
+    setting under Settings / My Music, set to *Remember playlist* by default.
+
+    Deleting the file only clears that player's saved queue; LMS writes a new one the next time the queue changes.
+
+### How do I group or sort my playlists?
+
+:   LMS has no playlist folders. Use Favorites instead: add your playlists as favorites, make folders with
+    "New Folder" in the Favorites editor, and put the playlists in them in the order you want.
+
+### How can I tell whether LMS found my playlists?
+
+:   Go to Settings / Information. Under *Library Statistics*, *Total Playlists* shows how many playlists LMS found.
+    If it says 0, check the *Playlist Folder* under Settings / Basic Settings, then choose *Only rescan playlists*
+    and click *Rescan*.
