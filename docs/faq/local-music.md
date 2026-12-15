@@ -200,6 +200,80 @@ title: "Lyrion Music Server FAQ: Local music & library"
     sounds quieter than your own music, raise that value. Some streaming-service plugins supply their own
     gain values.
 
+### When does LMS convert (transcode) a file?
+
+:   LMS sends a file unchanged when the player can play its format. Each player tells LMS which formats it plays,
+    and in a sync group the file must suit all the players. LMS converts the file on the server when:
+
+    - the player can't play the format: AAC and ALAC files are sent as FLAC, and FLAC files are decoded and sent
+      uncompressed to a player without FLAC support;
+    - the file's sample rate is higher than the player's maximum (see the next entry);
+    - you set *Bitrate Limiting* for the player, which sends MP3;
+    - you changed the conversion rules.
+
+    The rules are listed under Settings / Advanced / File Types, one row per conversion. Leave them as they are
+    unless you have a specific problem to solve. Your own rules go in a file named `custom-convert.conf` in the
+    LMS folder (`/etc/squeezeboxserver` for the Debian and Ubuntu packages).
+
+    To see what LMS does with a track, set *Player Source Audio & Conversion Logging* to *Info* under
+    Settings / Advanced / Logging, play the track and look in the server log. "Matched: flc->flc via: -" means
+    the file was sent unchanged; otherwise the log shows the command LMS used. Tick *Save logging settings for
+    use at next application restart* to keep the setting.
+
+### How do I play high-resolution files on a player with a lower maximum sample rate?
+
+:   Normally you don't have to do anything. Each player tells LMS the highest sample rate it can play, and when a
+    FLAC file has a higher rate, LMS resamples it on the server and sends it as FLAC. For a player with a 48 kHz
+    maximum, a 96 kHz file is sent at 48 kHz and an 88.2 kHz file at 44.1 kHz. In a sync group, the lowest maximum
+    in the group applies to all the players.
+
+    A player doesn't know what the DAC or amplifier behind it can take. If 96 kHz fails but 48 kHz plays, for
+    example over an optical input, set a lower maximum on the player:
+
+    - Squeezelite: use the `-r` option, for example `-r 48000`
+      (see the [Squeezelite manual](../players-and-controllers/squeezelite-manpage.md)).
+    - Chromecast through the Cast bridge plugin: set *Max sample rate* for the device in the bridge's settings.
+
+    Resampling FLAC needs the FLAC → FLAC row under Settings / Advanced / File Types, which is enabled by default.
+
+### How do I send MP3 to one player, for example over a slow network?
+
+:   Under Settings / Player / Audio, set *Bitrate Limiting* for that player. LMS then converts the music to MP3 at
+    that bitrate for this player.
+
+    This needs the LAME encoder. The page tells you whether LMS found it, and the setting is greyed out when it
+    didn't. LMS for Windows includes LAME; on other systems you may have to install it (on Debian and Ubuntu:
+    `sudo apt install lame`).
+
+    Devices added through the UPnP/DLNA Bridge or AirPlay Bridge plugins have a *Codecs* setting in the bridge's
+    own settings.
+
+### How do I make LMS decode FLAC on the server instead of on the player?
+
+:   - For one Squeezelite player: start Squeezelite with `-e flac`. The player then no longer offers FLAC, so LMS
+      decodes FLAC files for it on the server.
+    - For all players: under Settings / Advanced / File Types, disable the FLAC → FLAC row.
+
+    A per-player rule in `custom-convert.conf` that converts FLAC to PCM doesn't do this: a player that plays FLAC
+    still gets FLAC.
+
+    With the FLAC → FLAC row disabled, LMS can no longer resample FLAC, so a high-resolution FLAC file for a
+    player with a lower maximum sample rate is sent as MP3.
+
+### Why are there gaps between my MP3 tracks?
+
+:   The MP3 encoder adds a little padding at the start and end of each track. A player can only remove it if the
+    file says how much there is: Squeezelite reads this from the LAME tag in the file, while it plays. Files
+    without that tag, for example from old encoders, keep the padding, and you hear it as a short gap. A rescan
+    doesn't help, because LMS stores nothing about it; re-encode the files with LAME from the original.
+
+### Why do I hear a pop, or miss the start of a track, when the sample rate changes?
+
+:   Many DACs need a moment to switch to a new sample rate. Squeezelite can wait at each switch: add the delay in
+    milliseconds after the rates in the `-r` option, separated by a colon. `-r 44100-192000:1000` allows 44.1 to
+    192 kHz and waits 1000 ms; `-r :1000` sets only the delay
+    (see the [Squeezelite manual](../players-and-controllers/squeezelite-manpage.md)).
+
 ### How do I make or edit a playlist file?
 
 :   LMS reads `.m3u` playlists from the *Playlists Folder* set under Settings / Basic Settings. The simplest
