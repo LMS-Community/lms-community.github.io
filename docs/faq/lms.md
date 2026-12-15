@@ -9,6 +9,69 @@ The FAQ is split into four pages. This one has general questions; the others are
 - [Internet radio & podcasts](radio.md): streams that fail, stations that aren't in the menus, TuneIn adverts and station logos
 - [Local music & library](local-music.md): artwork, how albums are grouped, playing on your computer, ReplayGain and playlists
 
+## Server and web interface
+
+### How do I open the web interface?
+
+:   Open a browser and go to `http://<server>:9000`. Replace `<server>` with the name or IP address of
+    the computer that runs LMS. On that computer itself, `http://localhost:9000` works too. LMS runs in
+    the background, so on most systems the web page is all you see of it. The first time, the page
+    opens the setup wizard.
+
+    If the page doesn't open, LMS may be using another port. When port 9000 is taken as LMS starts, it
+    tries 9001 to 9010, then 9100, 8000 and 10000, and keeps the first free one. The port is shown, and
+    can be changed, under Settings / Advanced / Network, *Web Server Port Number*.
+
+### How do I switch between the Default and Material interfaces?
+
+:   LMS comes with the *Default* web interface. The setup wizard on first start also offers the
+    *Material Skin* plugin. If you leave it ticked, Material is the interface you get. To switch:
+
+    - For good: change Settings / Interface, *Web Interface*.
+    - For the page you open now: add the name to the address, as in `http://<server>:9000/default/` or
+      `http://<server>:9000/material/`.
+
+    The address also gets you back to Default when you can't find the settings in another skin.
+    Material is a third-party plugin, not part of LMS. Install or update it under
+    Settings / Manage Plugins.
+
+### Where are the preferences and cache folders?
+
+:   Go to Settings / Information and look for *Folders*. It lists the *Cache Folder*, the
+    *Preferences Folder* and the plugin folders. The paths differ from one kind of install to the
+    next, so check there instead of relying on a path from a forum post.
+
+    The preferences folder holds your settings, your favorites and the plugins' settings. The cache
+    folder holds the music library database, the artwork cache and downloaded plugins.
+
+### Where are my favorites stored, and how do I move them to another server?
+
+:   All favorites are in one file, `favorites.opml`, in the preferences folder (see
+    [Where are the preferences and cache folders?](#where-are-the-preferences-and-cache-folders)).
+    Each time LMS saves it, the version before is kept beside it as `favorites.opml.backup`.
+
+    To move your favorites to another server, or to put back a saved copy:
+
+    1. Stop LMS on the server that will get the favorites.
+    2. Copy `favorites.opml` into its preferences folder. This replaces the favorites already there.
+    3. Start LMS again.
+
+    Stop LMS first if you edit the file by hand, too. LMS reads the file only when it starts, and
+    writes it again after every change you make to the favorites in LMS. An edit made while LMS runs
+    isn't seen, and is lost at the next such change.
+
+    To add favorites from a file and keep the ones you have, open the favorites editor in the Default
+    web interface and use *Import*.
+
+### Does LMS need an internet connection?
+
+:   No. LMS plays your own music, your playlists and the favorites that point to your own music
+    without one. The server and the players only need to reach each other on your home network.
+
+    You need the internet for what comes from outside: internet radio, podcasts, streaming services,
+    installing and updating plugins, and the artwork or artist information that some plugins fetch
+    online.
+
 ### How do I use Spotify, TIDAL, Qobuz, Deezer or Pandora with LMS?
 
 :   These services used to run through MySqueezebox.com. Since LMS 8.5.0 nothing depends on MySqueezebox.com
@@ -24,6 +87,40 @@ The FAQ is split into four pages. This one has general questions; the others are
     The [plugin directory](../plugins/directory.md) lists these and other services, such as SoundCloud,
     Mixcloud and YouTube. If you're unsure which plugin suits you, ask in the
     [forums](https://forums.lyrion.org).
+
+## Network
+
+### How do players find the server?
+
+:   A player that looks for a server sends a broadcast on UDP port 3483 to the local network. Every
+    LMS that hears it answers with its name and web port, and the player can then connect.
+
+    Broadcasts don't pass through routers. The player won't see the server if it's on another subnet
+    or VLAN, or if a firewall on the server blocks UDP 3483. Most players then let you enter the
+    server's IP address by hand.
+
+    If you enter the address by hand, make sure it stays the same: give the server a fixed IP
+    address, for example with a DHCP reservation in your router.
+
+### Which ports does LMS use?
+
+:   | Port | Used for |
+    |---|---|
+    | TCP 9000 | Web interface, apps, and the audio stream to players |
+    | TCP 3483 | Player control (the SlimProto protocol) |
+    | UDP 3483 | Finding servers and players on the local network |
+    | TCP 9090 | Command-line interface (CLI), used by some apps and home automation |
+
+    Port 9000 is the default and can be another number on your server: see
+    [How do I open the web interface?](#how-do-i-open-the-web-interface)
+
+    If the players are on their own VLAN, let them reach the server on TCP 9000, TCP 3483 and
+    UDP 3483. Players can't find the server by themselves across VLANs, so enter the server's address
+    on each player by hand. Let the players reach the internet as well: a player can fetch a radio
+    station's stream itself instead of through LMS.
+
+    Don't open these ports on your router to reach LMS from outside: see
+    [Can I use LMS when I'm away from home?](#can-i-use-lms-when-im-away-from-home)
 
 ### Can I use LMS when I'm away from home?
 
@@ -44,6 +141,8 @@ The FAQ is split into four pages. This one has general questions; the others are
     *Password Protection* and *Block Incoming Connections*. Keep the list of *Allowed IP Addresses* short.
     *Block Incoming Connections* covers the web interface and the command-line interface (CLI). Also put
     a reverse proxy with HTTPS in front of LMS, so that the connection and the password are encrypted.
+
+## About this FAQ
 
 ### Why is my frequently asked question not answered here?
 
