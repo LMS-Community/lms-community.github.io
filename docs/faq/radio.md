@@ -130,3 +130,110 @@ title: "Lyrion Music Server FAQ: Internet radio & podcasts"
     LMS cannot upload images. Keep your own logos on a web server you control, such as a NAS, not in
     LMS's own program folders: the next LMS update may delete them there, and on piCorePlayer those
     folders are read-only.
+
+### Why does a radio station show its logo and not the cover of the song that's playing?
+
+:   Few stations send a picture with their song information. Most send only a line of text, and LMS then shows
+    the station's logo.
+
+    Since LMS 9.1 the *Find Artwork for Radio Stations* plugin, which comes with LMS and is switched on by
+    default, looks for a cover in an online service of the LMS community. It can only do so when the station
+    sends its text as "Artist - Title". Stations that put a programme name or a slogan there get no cover, or
+    sometimes a wrong one.
+
+    To stop the search for one station, play the station, open the *More Info* menu of the playing track and
+    choose *Don't search for title artwork on this station*. The same place then offers *Search for title
+    artwork if possible* to turn it on again. The stations you excluded are listed on the plugin's settings
+    page, Settings / Advanced / Find Artwork for Radio Stations.
+
+    A station that you play through a radio plugin gets its song information and covers from that plugin
+    instead. Some plugins, such as Radio Now Playing, read them from the stations' own websites. Ask on the
+    forums whether there is one for your station.
+
+### Why does a radio station stutter or cut out?
+
+:   Try these, one at a time:
+
+    - Raise *Radio Station Buffer Seconds* on Settings / Advanced / Network. The player then collects more of
+      the stream before it starts to play. The default is 3 seconds and the maximum is 30.
+    - Set *Streaming Method* to *Proxied Streaming* on Settings / Player / Audio, if the player has this
+      setting. With the default, *Direct Streaming*, the player connects to the station itself. With *Proxied
+      Streaming*, LMS connects to the station and passes the audio on to the player. Synchronized players are
+      always proxied.
+    - Set *Streaming mode for HTTP(S)* on Settings / Advanced / Network to *Persistent mode*. LMS then opens
+      the connection again when the station drops it. In this mode every player is proxied, whatever its
+      *Streaming Method* says.
+
+    If the station still cuts out, play its stream URL in another program on the same network, such as VLC.
+    If it stutters there too, the cause is the station or your internet connection. See also "Why won't a radio
+    station play?".
+
+### Can I pause or rewind a radio station?
+
+:   You can pause for a short while. The player keeps what it has in its buffer, and *Play* continues from
+    there, so you are then a little behind the live broadcast. When the buffer is full, LMS stops the stream,
+    and *Play* starts the station again at the live broadcast.
+
+    You can't rewind or skip back in a live stream. Some station plugins offer catch-up or rewind of their own;
+    ask on the forums.
+
+    Podcasts are different, because they are files with a known length: you can pause them as long as you like
+    and move around in them. While an episode from the Podcasts plugin plays, its *More Info* menu also has
+    *Jump back 15 seconds*. Change the number of seconds with *Jump back seconds* in the Podcasts settings.
+
+### Why won't an AAC station play on my Squeezebox Classic, Boom, Receiver or Transporter?
+
+:   These players can't play AAC themselves, so LMS converts the stream on the server before it sends it to
+    them. It does this with the `faad` program that comes with LMS. The Squeezebox Radio and Touch play AAC
+    without help.
+
+    If AAC stations are silent on these players only:
+
+    - Go to Settings / Advanced / File Types and check that the AAC rows are not set to *Disabled*.
+    - Set *Player Source Audio & Conversion Logging* to *Info* on Settings / Advanced / Logging, play the
+      station and read the server log. It shows the conversion LMS chose, or why it found none. See "When does
+      LMS convert (transcode) a file?" in the [Playback FAQ](playback.md).
+
+    For stations in the *Radio* menu, LMS tells TuneIn which formats the player plays or LMS can convert, and
+    TuneIn offers streams in those formats only.
+
+### Why doesn't *Local Radio* show the stations where I live?
+
+:   TuneIn makes this list, not LMS. LMS doesn't tell TuneIn where you are, so TuneIn has to work it out
+    itself, normally from the public internet address that the request comes from. If LMS reaches the internet
+    through a VPN, or your provider's addresses are registered in another region, you get the stations of that
+    place.
+
+    A TuneIn account doesn't change this: LMS uses your TuneIn username for *My Presets* only. Use
+    *By Location* or *Search TuneIn* in the *Radio* menu to find your stations, and add them to *Favorites*.
+
+### How do I find and subscribe to podcasts?
+
+:   The *Podcasts* plugin comes with LMS but is switched off at first. Tick it on Settings / Manage Plugins.
+    You then find *Podcasts* under *My Apps*.
+
+    - To find a podcast, choose *Search feeds* and type a part of its name. Selecting a result lists its
+      episodes.
+    - To subscribe, open the *More Info* menu of the podcast in the result list and choose *Subscribe to
+      '...'*. The podcast then has its own item in the *Podcasts* menu. The same menu has *Unsubscribe from
+      '...'* for a podcast that you subscribe to.
+    - *Recently played* lists the episodes you played, and lets you go on where you stopped.
+
+    The search uses PodcastIndex. *Podcast provider* in the Podcasts settings changes that to GPodder.
+
+    If the search doesn't find a podcast, look for the address of its RSS feed on the podcast's website. Paste
+    it into *Add a new feed:* in the Podcasts settings and save. *Existing feeds:* on the same page lists your
+    subscriptions. Tick *Delete* next to one and save to remove it. The page is at Settings / Advanced /
+    Podcasts.
+
+    *Podcasts* in the *Radio* menu is something else: TuneIn's podcast directory. See "Where is TuneIn in LMS,
+    and do I need a TuneIn account?".
+
+### Why does a podcast with very many episodes take so long to open?
+
+:   LMS fetches and reads the podcast's whole feed every time you open it, and it can't read only the newest
+    episodes. A feed with thousands of episodes is a large file: in a test, a feed with 3000 episodes took 15 to
+    30 seconds to open each time on a fast computer, and longer on a less powerful server.
+
+    There is no setting in LMS that changes this. Some publishers offer a second feed with only the recent
+    episodes; check the podcast's website.
