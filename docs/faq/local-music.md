@@ -61,6 +61,173 @@ title: "Lyrion Music Server FAQ: Local music & library"
     To change the *Various Artists* name in the artist list, for example to "(compilation)", go to
     Settings / My Music.
 
+### Where does LMS get album covers from?
+
+:   LMS uses the picture embedded in a track's file. Only when a track has no embedded picture does it look in
+    the track's folder:
+
+    1. For an image named `cover`, `folder`, `album` or `thumb` (`.jpg`, `.jpeg`, `.png` or `.gif`). If the
+       folder has more than one of these, LMS takes the first one it finds, so keep only one.
+    2. If there is none, for any other image in the folder.
+
+    The album shows the cover of one of its tracks. If some tracks have an embedded picture and others don't, or
+    the pictures differ, you can't tell which one the album gets. Embed the same picture in every track, or embed
+    none and keep a single `cover.jpg` in the folder.
+
+    To use another file name, enter it under Settings / Advanced / Formatting / *Artwork*:
+
+    - A name without the extension, such as `front`. LMS then prefers `front.jpg` in the same way as
+      `cover.jpg`. Don't enter `front.jpg`: with the extension the name never matches.
+    - A pattern that starts with `%`, such as `%ALBUM`. LMS then first looks for an image named after the
+      album, `Album title.jpg`. It looks in the *Artwork Folder* on the same page if you set one, otherwise in
+      the track's folder. If there is no such image, it goes on as described above.
+
+    After you add or change covers, run *Look for new and changed media files*. For albums without any cover,
+    the *Music and Artist Information* plugin can download one.
+
+### How do I add or change an artist's picture?
+
+:   Save the picture as a `.jpg` or `.png` file named after the artist, such as `Nina Simone.jpg`, and run
+    *Look for new and changed media files*. LMS looks in these places and takes the first picture it finds:
+
+    1. The *Artwork Folder*, if you set one under Settings / Advanced / Formatting.
+    2. For each of the artist's albums: the folder above the album folder, then the album folder, then the
+       folder one more level up. Here the file can also be named `artist.jpg` or `contributor.jpg`.
+
+    LMS doesn't look in the top level of a music folder, so with a `Music/Artist/Album` layout put the picture
+    in the artist's folder.
+
+    If the artist already has a picture, LMS keeps it for as long as that file exists, even when you add a better
+    one elsewhere. To replace it, save the new picture over the old file under the same name, or delete the old
+    file. Then run *Look for new and changed media files*.
+
+    To have no artist pictures, set *Artist Portraits* on the same settings page to *Don't show pictures when
+    browsing artists*.
+
+### How do I see the tags in a file?
+
+:   On a track, open *More Info* and choose *View Tags*. LMS reads the file again and lists every tag in it
+    under its raw name, such as `TPE1` for the artist of an MP3 file. This is the place to check whether a tag
+    is in the file at all and how it is spelled. If the list is right but the library shows something else, run
+    a rescan.
+
+    *More Info* also has *Tag Version*, which shows the tag format of the file. For MP3 files, LMS reads both
+    ID3v2.3 and ID3v2.4 tags.
+
+    *View Tags* is there for music files in your library, not for online tracks or radio.
+
+    From the [CLI](../reference/cli/introduction.md), `tags track_id:<id>` returns the same list. To show a
+    few chosen tags directly in the track information, enable the *Advanced Tag View* plugin under
+    Settings / Manage Plugins.
+
+### Why does my library show more artists than albums?
+
+:   Because *All Artists* counts every name in every artist tag of every track: `ARTIST`, `ALBUMARTIST`,
+    `COMPOSER`, `CONDUCTOR` and `BAND`. One compilation, or an album with guests or a composer on each track,
+    can add many names.
+
+    My Music has a second list, *Album Artists*. It holds only the artists that albums are filed under, so it
+    is the better list for browsing albums. To choose the artist an album is filed under, set the same
+    `ALBUMARTIST` tag on all its tracks.
+
+    If you would rather have one list, set Settings / My Music / *Browse Artists* to *Use single,
+    configurable list of artists*. *Select roles to include with Artists* then appears on that page. With
+    nothing ticked, the list leaves out composers and guests named on single tracks; tick *Composer* or *Track
+    Artist* to add them.
+
+### Why is the artist name missing under some albums when I browse an artist in Material?
+
+:   That is on purpose, and nothing is wrong with your tags. In an artist's list of albums, Material doesn't
+    repeat the name of the artist you are browsing. It shows a name only under albums filed under another
+    artist, such as compilations and guest appearances.
+
+### How do I browse or search by a custom tag?
+
+:   Tell LMS to treat the tag as an artist role, like composer or conductor:
+
+    1. Go to Settings / My Music / *User Defined Roles*.
+    2. Enter the tag name, for example `CULTURE`, under *Role tag*, and the name to show under *Display text*.
+    3. Save. LMS then clears the library and rescans everything.
+
+    After the scan, the values of the tag are listed among the artists (in *All Artists* if you use the two
+    artist lists) and the normal search finds them.
+
+    - To keep them out of the artist list, untick the new role under *Select roles to include with Artists* on
+      the same page. You can then still find them in Advanced Search by ticking the role under *Artist*.
+    - To give the tag a menu of its own in My Music, go to Settings / Advanced / Additional Browse Modes. In
+      the empty row, enter a name, set *Browse by* to *Artists*, enter the tag name under *Contributor Roles*
+      and save.
+
+### How do I browse by folder?
+
+:   Use My Music / *Music Folder*. It shows your music folders, folder by folder, as they are on disk.
+
+    If the menu is missing, go to Settings / Player / Additional Browse Modes and tick *Music Folder* for that
+    player.
+
+    Two things to know:
+
+    - Music Folder has no search of its own. The normal search also finds tracks by words in their folder and
+      file names. This needs the *Full Text Search* plugin, which is enabled by default.
+    - Music Folder always shows everything in your music folders, also when the player uses a library view.
+
+    See also "Why don't folders show artwork in Music Folder?".
+
+### How do I sort albums by artist or year?
+
+:   In the Default web interface, open My Music / *Albums* and open the view menu above the list, the one that
+    also switches between list and gallery view. Under *Sort By*, choose one of *Album*, *Year, Album*,
+    *Year, Artist, Album*, *Artist, Album* and *Artist, Year, Album*. LMS remembers the choice for that browser.
+
+    There is no order by date added in this menu. Use My Music / *New Music* for that.
+
+    Within these orders, an album is sorted by its title, without a leading article such as "The". To sort an
+    album under something else, set an `ALBUMSORT` tag on all its tracks and run *Clear library and rescan
+    everything*. For artists, see "Why is an artist sorted under the wrong letter?".
+
+### How do I remove an album from New Music, or keep old albums out of it?
+
+:   You can't remove a single album. New Music lists albums by the date their tracks were first added to the
+    library. LMS remembers that date: changing tags, changing file dates and *Clear library and rescan
+    everything* don't alter it. An album leaves the list as newer albums arrive. *New Music Limit* under
+    Settings / My Music sets how many albums the list holds; the default is 100.
+
+    If an old album jumps to the top, its files were probably renamed or moved, for example by a tag editor
+    that also renames files. LMS recognises a file by its path, or by its MusicBrainz track ID if it has one,
+    so a renamed file without that ID counts as new. See
+    [New Music browsing changes in 9.0](../getting-started/new-music-help-faq.md) for more.
+
+    Two related settings:
+
+    - For a list by file date instead, go to Settings / Player / Additional Browse Modes and tick *Recently
+      Updated Albums*. An album moves to the top of that list whenever its files change.
+    - Albums you saved at a music service, such as Spotify, are in New Music too. To keep one service out of
+      the library, go to Settings / Advanced / Online Music Library Integration and choose *Do not integrate
+      online music collection* for it. To keep the albums but hide them on some players, tick *Create library
+      view with local tracks only (no music services)* on that page. Then choose the view *Local tracks only
+      (no music service)* for those players under My Music / *Library Views*.
+
+### How do I give people or players separate libraries?
+
+:   Use library views. A library view is a named part of the library, and each player can use a different one.
+
+    To make a view in the Default web interface:
+
+    1. Open Advanced Search (the link next to Search).
+    2. Search for the music the view should hold, for example by *Genre* or by *Path* (the folder).
+    3. Below the search fields, type a name for the view in the *Save as* field and click *As Library View*.
+
+    To use it, open My Music / *Library Views* on the player, open the view and choose *Use '...'*. My Music
+    then shows only that music on that player. Choose *All Library (Default)* in the same menu to go back.
+
+    The *Library Views* menu appears once at least one view exists. To stop a player from switching views,
+    untick *Library Views* for it under Settings / Player / Additional Browse Modes. Music Folder still shows
+    everything; untick it there too if you want to hide the rest.
+
+    LMS can also make some views for you: see "How do I hide lossy duplicates when I have a lossless copy?"
+    and "How do I play audiobooks?". The *Virtual Library Creator* and *Simple Library Views* plugins make
+    views that are easier to manage.
+
 ### Which rescan should I use?
 
 :   Go to Settings / Basic Settings and find *Rescan Music Library* (*Rescan Media Library* before
