@@ -3,11 +3,12 @@ layout: default
 title: "Lyrion Music Server FAQ: General"
 ---
 
-The FAQ is split into four pages. This one has general questions; the others are:
+The FAQ is split into five pages. This one has general questions; the others are:
 
 - [Logs](logs.md): what logs are, where to find them, how to share them and how to change their level of detail
 - [Internet radio & podcasts](radio.md): streams that fail, stations that aren't in the menus, TuneIn adverts and station logos
-- [Local music & library](local-music.md): artwork, how albums are grouped, playing on your computer, ReplayGain and playlists
+- [Local music library](local-music.md): scanning, missing files, artwork, tags, how albums and artists are grouped, browsing
+- [Playback & playlists](playback.md): playing on your computer, ReplayGain, transcoding, Random Mix, the queue and playlist files
 
 ## Server and web interface
 
