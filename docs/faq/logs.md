@@ -93,3 +93,102 @@ title: "Lyrion Music Server FAQ: Logs"
     This helps when the problem that is being researched is something that happens during the restart process.
 
     Do not forget to reset the log levels after diagnosing an issue otherwise you risk filling up the storage if running on a system with limited capacity.
+
+### Which log set should I choose for my problem?
+
+:   The list at the top of Settings / Advanced / Logging, *Please select log set...*, sets a whole group of log
+    categories to *Debug* in one step:
+
+    - *Server*: LMS start-up and plugins that don't load.
+    - *Internet Radio*: radio stations and podcasts that don't play.
+    - *Transcoder*: tracks that don't play, stop or skip, and how LMS converts them.
+    - *Media Scanner*: library scans. Read the scanner log for these, not the server log.
+
+    Choose a set, save the settings, make the problem happen again and then read the log. A log set also puts
+    every category outside the set back to its normal level, and changes you make to single categories in the
+    same step are ignored. So choose the set first and save, then change single categories and save again.
+
+    If someone who is helping you asks for a single category, find it by the name in brackets. The usual ones for
+    playback problems are:
+
+    - `player.source`, *Player Source Audio & Conversion Logging*
+    - `player.streaming.direct`, *Player Direct Streaming Logging*
+    - `player.streaming.remote`, *Player Remote Streaming Logging*
+    - `network.protocol.slimproto`, *SlimProto (Squeezebox / Transporter) Protocol*: what LMS and the player say
+      to each other
+
+    Many plugins have a category of their own in the same list.
+
+    When you're done, choose *Reset logging preferences* in the list at the top and save. This puts every
+    category back to normal.
+
+### How do I see what goes wrong while LMS starts?
+
+:   If the web interface still opens, tick *Save logging settings for use at next application restart* on
+    Settings / Advanced / Logging, choose the *Server* log set and restart LMS. The server log then shows the
+    start-up in detail. Reset the logging afterwards.
+
+    If LMS doesn't get far enough to show the web interface, start it by hand in a terminal. Its messages then
+    appear in the terminal as well as in the server log. With the Debian or Ubuntu package, for example:
+
+    ```
+    sudo systemctl stop lyrionmusicserver
+    sudo -u squeezeboxserver /usr/sbin/squeezeboxserver --logging server,server.plugins
+    ```
+
+    `--logging` takes a list of log categories separated by commas. Each is set to *Debug*, unless you add a
+    level, as in `server.plugins=INFO`.
+
+    Add `--failsafe` to start LMS without plugins. If LMS starts that way, a plugin is the cause: see "Why
+    doesn't a plugin load?".
+
+    Stop LMS with Ctrl+C when you're done, and start the service again with
+    `sudo systemctl start lyrionmusicserver`.
+
+### Why doesn't a plugin load?
+
+:   Settings / Manage Plugins shows such a plugin unticked, with the reason in bold where its description
+    would be. The server log from the last start has the same reason, in a line that begins with
+    "Couldn't load".
+
+    - *Plugin failed to load*: the plugin's code stopped with an error. In the server log, look for
+      "Module [Plugins::...] failed to load:". The lines after it are the error. Often they name a Perl module
+      that is missing on your system.
+    - *Plugin is incompatible with this version of Lyrion Music Server. Please update.*: the plugin needs a
+      newer LMS than yours, or hasn't been updated for your version.
+    - *Plugin is incompatible with your platform.*: the plugin doesn't work on your operating system.
+
+    A line "Skipping plugin: ... requires mysqueezebox.com" in the server log means that the plugin depended on
+    mysqueezebox.com, a service that no longer exists. Such a plugin can't work any more.
+
+    Report a load error to the plugin's author, usually in the plugin's thread on the forums, and include the
+    lines from the log.
+
+### How big can the log files get, and how do I empty one?
+
+:   On Windows and macOS, LMS checks its logs each time it starts. It renames a log larger than 100 MB to
+    `server.log.0` or `scanner.log.0`, replacing the previous one, and begins a new log. In Docker the limit
+    is 10 MB, on piCorePlayer and Synology 1 MB. On other Linux systems LMS never does this itself: the Debian,
+    Ubuntu and RPM packages leave it to the system's `logrotate`.
+
+    A log only grows fast while log categories are set to *Info* or *Debug*, so reset the logging when you've
+    found the problem.
+
+    There is no button that empties a log. Stop LMS, delete or rename the file and start LMS again. On
+    Settings / Information the link to each log is the full path of the file on the server, so you can see
+    there where it is. Often you don't have to empty the log at all: the *100*, *500* and *1000* links next to
+    it show only that many of the newest lines.
+
+### What does "Unable to get players: Invalid JSON response" in the server log mean?
+
+:   Once a minute LMS asks the local network for other music servers, so that it can list their players. It
+    then asks everything that answered for its players. When a reply isn't one LMS understands, it logs "Unable
+    to get players:" followed by the reason, such as "Invalid JSON response from" with the name that device gave
+    and what it replied, or "malformed JSON string" with the start of the reply.
+
+    The message is harmless and has nothing to do with playback. LMS logs it at most once a day for the same
+    reply, and there is no setting that turns the search off.
+
+    To find the device, set *All Player Protocol Logging* (`network.protocol`) to *Debug* on Settings /
+    Advanced / Logging and wait a few minutes. The server log then has a line "Discovered server" with the name
+    and IP address of each one that answered. Set the category back to *Error* afterwards.
