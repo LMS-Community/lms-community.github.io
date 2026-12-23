@@ -21,11 +21,13 @@ Currently in development.
 
 ### LMS 9.1
 
-Current stable. Initially released on November 29, 2024.
+Current stable. Initially released on February 19, 2026.
 
 [Release notes](../getting-started/changelog-lms9.md)
 
 ### LMS 9.0
+
+Initially released on November 29, 2024.
 
 This version is the first release using the new name Lyrion Music Server and the first post-Logitech era major release!
 

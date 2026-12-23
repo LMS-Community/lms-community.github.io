@@ -25,6 +25,24 @@ The FAQ is split into seven pages. This one has general questions; the others ar
     tries 9001 to 9010, then 9100, 8000 and 10000, and keeps the first free one. The port is shown, and
     can be changed, under Settings / Advanced / Network, *Web Server Port Number*.
 
+### Why doesn't the web interface open at the address I used before?
+
+:   Most often your router gave the server a new IP address. To find the new one:
+
+    - On the computer that runs LMS, open `http://localhost:9000`. Settings / Information shows the
+      *Server IP Address* and the *Server HTTP Port Number*. In Docker this can be the container's own
+      address; then look up the address of the computer itself.
+    - Or look for the server in your router's list of connected devices.
+    - Or type `ipconfig` in a Command Prompt if the server runs Windows. The *IPv4 Address* is the
+      computer's address on your network.
+
+    Then give the server a fixed address, for example with a DHCP reservation in your router. Bookmarks,
+    apps, and players where you typed in the address then keep working.
+
+    If the address hasn't changed, check that LMS is running (see
+    [What do I do when LMS doesn't start?](#what-do-i-do-when-lms-doesnt-start)) and that it still uses
+    the same port (see [How do I open the web interface?](#how-do-i-open-the-web-interface)).
+
 ### How do I switch between the Default and Material interfaces?
 
 :   LMS comes with the *Default* web interface. The setup wizard on first start also offers the
@@ -37,6 +55,28 @@ The FAQ is split into seven pages. This one has general questions; the others ar
     The address also gets you back to Default when you can't find the settings in another skin.
     Material is a third-party plugin, not part of LMS. Install or update it under
     Settings / Manage Plugins.
+
+### How do I change how the web interface looks?
+
+:   Choose another interface under Settings / Interface, *Web Interface*. LMS comes with:
+
+    - *Default*, the standard interface
+    - *Logic Teal*, the Default interface on a dark teal background
+    - *Classic*, the standard interface of older LMS versions
+    - *Light*, plain pages with lists of links and almost no styling
+
+    The Default interface has no color settings of its own. Material, which you can install as a plugin
+    (see the previous question), has more choices: look for *Theme* and *Color* in Material's own settings.
+
+### How do I change the time and date format?
+
+:   Under Settings / Interface, choose a *Time Format*, a *Short Date Format* and a *Long Date Format* from
+    the lists. The default time format depends on the language LMS uses. In English it's the 12-hour clock
+    with AM and PM.
+
+    The clock on a Squeezebox Classic, Boom or Transporter can have its own format: choose it under
+    Settings / Player / *Date and Time*. *Server Default* there means the format you chose under
+    Settings / Interface.
 
 ### Where are the preferences and cache folders?
 
@@ -65,6 +105,39 @@ The FAQ is split into seven pages. This one has general questions; the others ar
 
     To add favorites from a file and keep the ones you have, open the favorites editor in the Default
     web interface and use *Import*.
+
+### How do I sort my favorites or put them in folders?
+
+:   Open the favorites editor (the edit icon next to *Favorites* in the Default web interface). There you
+    can:
+
+    - drag a favorite up or down to change the order
+    - make a folder with *New Folder*, and drag favorites onto it to move them in
+
+    Players and apps show the favorites in this order. LMS can't sort them by name. Material can: turn on
+    *Sort favorites list* in Material's own settings. That changes only what Material shows in that browser,
+    not the order LMS keeps.
+
+### What should I back up?
+
+:   - **Your music.** LMS plays your music files where they are; it doesn't keep a copy. Keep at least one
+      copy on another disk or computer, and ideally one somewhere else. A RAID or a mirrored disk is not a
+      backup: a file you delete or damage is deleted or damaged on every disk at once.
+    - **The preferences folder.** It holds your settings, your favorites and the plugins' settings. It also
+      holds `persist.db`, with your play counts and ratings and the dates your tracks were added, which
+      *New Music* uses. Stop LMS before you copy the folder, so that the database files are complete.
+    - **Your playlists**, if you saved any. They are files in the *Playlist Folder* set under
+      Settings / Basic Settings.
+
+    You don't need to back up the cache folder. LMS makes a new library database by scanning your music.
+    Plugins you installed are in the cache folder too, and you install them again after a restore.
+
+    To find the folders, see
+    [Where are the preferences and cache folders?](#where-are-the-preferences-and-cache-folders)
+    To put a backup back on a new installation, follow
+    [How do I move LMS to another computer and keep my settings?](#how-do-i-move-lms-to-another-computer-and-keep-my-settings),
+    also when it's the same computer. Start LMS once before you copy the preferences back, as described
+    there: LMS empties the play counts, ratings and added dates when it makes a new library database.
 
 ### Does LMS need an internet connection?
 
@@ -323,6 +396,37 @@ The FAQ is split into seven pages. This one has general questions; the others ar
     Don't open these ports on your router to reach LMS from outside: see
     [Can I use LMS when I'm away from home?](#can-i-use-lms-when-im-away-from-home)
 
+### Does the music go through LMS, or does the player fetch it itself?
+
+:   Your own music goes through LMS: LMS reads the file and sends it to the player over the network, on
+    the web port (9000 by default). If LMS stops, the player plays the music it has already received and
+    then goes silent.
+
+    Internet radio can go either way. With the default *Streaming Method*, *Direct Streaming*
+    (Settings / Player / Audio), the player connects to the station itself, and it keeps playing if LMS
+    stops. LMS passes the stream on instead when, for example:
+
+    - the player can't play the station's format, so LMS has to convert it
+    - the player is synchronized with others
+    - *Proxied Streaming* is chosen
+
+### Why does my own music drop out or stutter?
+
+:   Most often the network between the server and the player can't keep up. Check these in turn:
+
+    - Settings / Information lists your players under *Player Information*. It shows the *Wireless Signal
+      Strength* of players that report it.
+    - Connect the player with a network cable for a while, and the server too if it uses wireless. If the
+      dropouts stop, the wireless network is the cause: move the router or the player, or try another
+      channel.
+    - Send less data: with *Bitrate Limiting* LMS sends MP3 to that player (see
+      [How do I send MP3 to one player, for example over a slow network?](playback.md#how-do-i-send-mp3-to-one-player-for-example-over-a-slow-network)).
+
+    For synchronized players, see
+    [Why do synchronized players drop out, stutter or drift apart?](players.md#why-do-synchronized-players-drop-out-stutter-or-drift-apart)
+    For internet radio, see
+    [Why does a radio station stutter or cut out?](radio.md#why-does-a-radio-station-stutter-or-cut-out)
+
 ### Can I use LMS when I'm away from home?
 
 :   Yes. The safe way is a VPN into your home network. Don't open LMS's ports (9000 TCP and
@@ -343,7 +447,65 @@ The FAQ is split into seven pages. This one has general questions; the others ar
     *Block Incoming Connections* covers the web interface and the command-line interface (CLI). Also put
     a reverse proxy with HTTPS in front of LMS, so that the connection and the password are encrypted.
 
-## About this FAQ
+### Can LMS use HTTPS, and why does my browser say "Not secure"?
+
+:   LMS's own web server only uses plain HTTP, and browsers mark every plain HTTP page "Not secure". On
+    your home network this only means that the connection isn't encrypted. LMS works as it should.
+
+    If you want HTTPS, put a reverse proxy, such as nginx, Caddy or Apache, in front of LMS. The proxy
+    handles the encryption and the certificate, and passes the requests on to LMS on port 9000. Players
+    still connect to LMS directly, not through the proxy.
+
+    - With Apache, add `AllowEncodedSlashes NoDecode` to the proxy's `VirtualHost`. Without it, images that
+      LMS fetches from the internet, such as station logos, are missing: their addresses contain encoded
+      slashes (`%2F`), which Apache refuses by default.
+    - To LMS, every request through the proxy comes from the proxy's address. *Block Incoming
+      Connections* then can't tell your devices apart: if the proxy is allowed, so is everyone who can
+      reach the proxy. Use *Password Protection* or the proxy's own access control instead.
+
+    HTTPS alone doesn't make it safe to open LMS to the internet: see
+    [Can I use LMS when I'm away from home?](#can-i-use-lms-when-im-away-from-home)
+
+## About Lyrion and this FAQ
+
+### Is LMS still being developed, and where is the source code?
+
+:   Yes. Volunteers in the Lyrion community develop it, and new versions come out regularly: see the
+    [LMS 9 changelog](../getting-started/changelog-lms9.md).
+
+    LMS is open source. Its Perl code is licensed under the GNU General Public License, version 2. The code
+    is on GitHub under [LMS-Community](https://github.com/LMS-Community):
+
+    - [slimserver](https://github.com/LMS-Community/slimserver): LMS itself
+    - [slimserver-platforms](https://github.com/LMS-Community/slimserver-platforms): the installers and the
+      Docker image
+    - [lms-plugin-repository](https://github.com/LMS-Community/lms-plugin-repository): the list of plugins
+      shown under Settings / Manage Plugins
+    - [lms-community.github.io](https://github.com/LMS-Community/lms-community.github.io): this website
+
+    LMS already knows the official plugin list, so you don't need to add its address. *Additional
+    Repositories* on the Manage Plugins page is only for plugin lists from other sources.
+
+### Where can I find the Lyrion logo, and may I use the name?
+
+:   The logos and banners are in the
+    [assets folder](https://github.com/LMS-Community/lms-community.github.io/tree/main/assets) of this
+    website's repository. The text in the banners uses the Montserrat font, which isn't included in the SVG
+    files. Install it from `Montserrat.zip` in the same folder, or the text won't look right.
+
+    The name and the logo belong to Lyrion. You may not use "Lyrion" in the name of your own app, product
+    or service. See [Trademark and Brand Assets](../terms.md#7-trademark-and-brand-assets) in the Terms of
+    Service.
+
+### Where is the documentation, and what happened to the old wiki?
+
+:   The documentation is here, on lyrion.org. The Help pages in LMS link here too.
+
+    The old Squeezebox wiki is kept as an archive at [wiki.lyrion.org](https://wiki.lyrion.org). Links to
+    `wiki.slimdevices.com` lead there. It can't be edited any more, and much of it is out of date. For the
+    [command-line interface (CLI)](../reference/cli/introduction.md), the
+    [SlimProto protocol](../reference/slimproto-protocol.md) and other technical topics, use the Reference
+    pages on this site.
 
 ### Why is my frequently asked question not answered here?
 
