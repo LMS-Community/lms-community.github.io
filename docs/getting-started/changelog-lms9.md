@@ -89,14 +89,20 @@
 	- [#1735](https://github.com/LMS-Community/slimserver/pull/1735) \- don't unescape a remote URL because of an escaped URL in its query
 	- [#1736](https://github.com/LMS-Community/slimserver/pull/1736) \- Podcasts: don't split an episode title containing " - " into artist and title (@arakeis)
 	- [#1738](https://github.com/LMS-Community/slimserver/pull/1738) \- Don't let a next track that failed to resolve block the queue (@oreillymj)
+	- [#1740](https://github.com/LMS-Community/slimserver/pull/1740) \- Fix Radio France podcasts (remote mp4 with an empty atom before mdat) (@arakeis)
 	- [#1760](https://github.com/LMS-Community/slimserver/issues/1760) \- BMF tries to parse a FLAC file as ASX playlist, flooding the log file
 	- [#1761](https://github.com/LMS-Community/slimserver/pull/1761) \- Keep a saved playlist's #CURTRACK line when editing it (@LarsSimonsen)
 	- [#1764](https://github.com/LMS-Community/slimserver/pull/1764) \- Fix 100% CPU loop in RemoteStream::syswrite on socket errors (@PioteruR)
 	- [#1768](https://github.com/LMS-Community/slimserver/pull/1768) \- Decode file names as UTF-8 when LC\_CTYPE is not set (@pchun9527)
 	- [#1773](https://github.com/LMS-Community/slimserver/pull/1773) \- Lossless preferred library: compare the album title of the lossless track (@LarsSimonsen)
+	- [#1779](https://github.com/LMS-Community/slimserver/pull/1779) \- UPnP: fix Search with upnp:class criteria (@hleroy)
+	- [#1780](https://github.com/LMS-Community/slimserver/pull/1780) \- Don't stop a remote playlist when the playing entry gets replaced (@gitze)
+	- [#1781](https://github.com/LMS-Community/slimserver/pull/1781) \- Don't undo a pause when a track start arrives late (@gitze)
+	- [#1783](https://github.com/LMS-Community/slimserver/pull/1783) \- Fix favorite add/del when browsing long album lists in Default skin (@darrell-k)
 
 - Other:
 
+	- Run more unit tests on each push to Github
 	- [#1713](https://github.com/LMS-Community/slimserver/pull/1713) \- Avoid a warning with recent versions of DBIx::Class (@mavit)
 	- [#1714](https://github.com/LMS-Community/slimserver/pull/1714) \- Improve scanner compatibility with current DBIx::Class (@mavit)
 	- [#1719](https://github.com/LMS-Community/slimserver/issues/1719) \- Scanner: log files and folders it cannot read as errors, with a total per scan (@Rouzax)
