@@ -95,6 +95,30 @@ title: "Lyrion Music Server FAQ: Library scanning & files"
     2. Run *Look for new and changed media files*.
     3. Look for the missing files in the scanner log (Settings / Information).
 
+### How do I see which files a scan added, changed or removed?
+
+:   The scanner log (Settings / Information) always shows how many new and changed files the last scan found, as in
+    "Scanning new audio files (4)". To see the files themselves:
+
+    1. Go to Settings / Advanced / Logging and set *Media & Playlist Folder Scanning* to *Info*.
+    2. Run *Look for new and changed media files*.
+    3. Open the scanner log. It has a line for each file, such as "Handling new audio track", "Handling changed
+       audio track" or "Handling deleted audio file", followed by the file's path.
+    4. Set the logging back to *Error*.
+
+    LMS sees a file as changed when its modification time or size is different. If your tag editor keeps the old
+    modification time, LMS can miss a change. Run *Clear library and rescan everything* then.
+
+### How do I find damaged music files?
+
+:   LMS can't tell you. A scan reads the tags, not the audio, so a damaged file is usually listed like any other. Test
+    your files with a program that decodes them completely:
+
+    - FLAC: `flac -t -s file.flac`. The `flac` program is in LMS's `Bin` folder.
+    - Any format: `ffmpeg -v error -i file.m4a -f null -`.
+
+    Both print nothing when the file is good.
+
 ### How do I delete music from the library?
 
 :   There is no delete button in LMS. LMS only reads your music: it never deletes, moves or retags files.
@@ -176,6 +200,31 @@ title: "Lyrion Music Server FAQ: Library scanning & files"
 
 :   This is normal and you don't need to do anything. At the end of a scan LMS tidies up its database (SQLite
     `VACUUM`). That removes unused space from the file, so `library.db` can shrink.
+
+### How do I export a list of my music, for example to a spreadsheet?
+
+:   LMS has no export, but its library is an SQLite database that you can query with the `sqlite3` program:
+
+    1. Stop LMS, copy `library.db` from the *Cache Folder* to another folder, and start LMS again. Settings /
+       Information shows where the *Cache Folder* is.
+    2. In the folder with the copy, make a text file named `export.sql`:
+
+        ```sql
+        .headers on
+        .mode csv
+        .once --bom music.csv
+        SELECT contributors.name AS artist, albums.title AS album, tracks.disc, tracks.tracknum, tracks.title
+        FROM tracks
+        JOIN albums ON albums.id = tracks.album
+        LEFT JOIN contributors ON contributors.id = tracks.primary_artist
+        WHERE tracks.audio = 1 AND tracks.remote = 0
+        ORDER BY artist, album, tracks.disc, tracks.tracknum;
+        ```
+
+    3. In that folder, run `sqlite3 library.db ".read export.sql"`.
+
+    This writes `music.csv`, with one line for each track, which spreadsheet programs can open. See
+    [Database structure](../reference/database-structure.md) for the other tables and columns.
 
 ### Why does the scanner log show errors for .cue files?
 

@@ -199,6 +199,19 @@ title: "Lyrion Music Server FAQ: Tags, artwork & browsing"
 
     See also "Why don't folders show artwork in Music Folder?".
 
+### How do I add Random Albums or other menus to My Music?
+
+:   Go to Settings / Player / Additional Browse Modes and tick the menus you want for that player. These are off at
+    first:
+
+    - *Random Albums* and *Recently Updated Albums*
+    - *New Artists*
+    - *Popular Albums*, *Popular Artists*, *Recently Played Artists*, *Top Tracks* and *Flop Tracks*, which use LMS's
+      play counts and play times
+
+    To make a menu of your own, see
+    [How do I browse or search by a custom tag?](#how-do-i-browse-or-search-by-a-custom-tag).
+
 ### How do I sort albums by artist or year?
 
 :   In the Default web interface, open My Music / *Albums* and open the view menu above the list, the one that
@@ -241,7 +254,8 @@ title: "Lyrion Music Server FAQ: Tags, artwork & browsing"
 
     1. Open Advanced Search (the link next to Search).
     2. Search for the music the view should hold, for example by *Genre* or by *Path* (the folder).
-    3. Below the search fields, type a name for the view in the *Save as* field and click *As Library View*.
+    3. Click *Advanced Search* at the top of the results to show the search fields again. Below them, type a name
+       for the view in the *Save as* field and click *As Library View*.
 
     To use it, open My Music / *Library Views* on the player, open the view and choose *Use '...'*. My Music
     then shows only that music on that player. Choose *All Library (Default)* in the same menu to go back.
