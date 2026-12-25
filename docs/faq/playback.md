@@ -18,6 +18,38 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
     See [Software based players](../players-and-controllers/index.md#software-based-players) and
     [Applications](../extensions/applications/index.md) for links to these and more.
 
+### How do I listen to LMS in VLC or another program that plays MP3 streams?
+
+:   A [software player](#how-do-i-play-music-on-my-computer) works better, but any program that plays MP3 streams
+    will do:
+
+    1. In the program, open the network stream `http://<server>:9000/stream.mp3`. LMS adds a player named after
+       the program and your computer's address, such as "VLC from 192.168.1.20".
+    2. Choose that player in the web interface and play something from your library on it.
+    3. Close the stream in the program and open it again. The music now starts by itself.
+
+    Without step 3 you may hear nothing, even after several minutes: LMS sends silence until you play something, and
+    the program has already received a lot of it. The volume control in LMS has no effect on this player.
+
+    LMS sends everything as MP3. For files in other formats, such as FLAC, it needs the LAME encoder. LMS for
+    Windows includes LAME; on Debian and Ubuntu, install it with `sudo apt install lame`.
+
+    If LMS asks for a password, use `http://<user>:<password>@<server>:9000/stream.mp3`. The password is sent
+    unencrypted, so only do this on your home network.
+
+### How do I play a turntable, TV or other live source on my players?
+
+:   LMS has no audio input of its own, so something has to turn the source into a stream:
+
+    - If the source is connected to the computer that runs LMS, install the *WaveInput* plugin (Windows and
+      Linux) under Settings / Manage Plugins. It plays that computer's audio input on your players.
+    - If the source is connected to another computer, run a streaming server there, such as Icecast. Play the
+      stream's URL [like a radio station](radio.md#how-do-i-play-an-internet-radio-station-that-isnt-in-the-radio-menus).
+    - A Squeezebox Boom plays its own line input under *Line In*, but only on that Boom.
+
+    The players buffer the stream, so expect the sound to be several seconds behind the source. That is fine for
+    records, but not for a TV picture.
+
 ### How do I make all tracks play at the same volume (ReplayGain)?
 
 :   LMS evens out loudness with the ReplayGain tags in your files; it doesn't analyze the audio itself.
@@ -96,6 +128,40 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
     With the FLAC → FLAC row disabled, LMS can no longer resample FLAC, so a high-resolution FLAC file for a
     player with a lower maximum sample rate is sent as MP3.
 
+### Why isn't my `custom-convert.conf` rule used?
+
+:   Check these in turn:
+
+    - **The folder.** Put the file next to LMS's own `convert.conf`, in the LMS program folder. For the Debian and
+      Ubuntu packages that is `/etc/squeezeboxserver`, for the Red Hat package `/etc/lyrionmusicserver`. On
+      Windows and macOS the *Preferences Folder* works too.
+    - **A restart.** LMS reads the file only when it starts. Your rules are then listed under Settings / Advanced /
+      File Types.
+    - **The layout.** The first line of a rule has four fields: input format, output format, player model or `*`,
+      and the player's MAC address or `*`. The next line can list the rule's capabilities and starts with `#`. The
+      last line is the command. Indent the line with `#`, as in `convert.conf`; otherwise LMS takes it for the
+      command and the rule fails.
+    - **The programs.** LMS looks for a program in square brackets, such as `[sox]`, in its own `Bin` folder and on
+      the system path. If it isn't there, LMS skips the rule, and also its own rule with the same first line.
+    - **The output format.** LMS tries the file's own format first, if the player can play it. A rule for one player
+      only goes before other rules with the same output format. So `flc pcm * <MAC>` is never used for a player that
+      plays FLAC, but `flc flc * <MAC>` is.
+    - **The sample rate.** When a file's sample rate is too high for the player, LMS only uses rules that can
+      resample (`D` in the capabilities). For FLAC it has its own rule for this, `flc flc transcode *`. You can't
+      make one for a single player: LMS ignores `flc flc transcode <MAC>`.
+
+    To see which rule LMS used for a track, see
+    [When does LMS convert (transcode) a file?](#when-does-lms-convert-transcode-a-file). With the same logging, the
+    server log says "couldn't find binary for" when a program is missing.
+
+### Why won't my WMA files play on Linux or macOS?
+
+:   Some players play WMA themselves. For the others LMS has to convert the files, with a program (`wmadec`) that
+    only comes with LMS for Windows. On Linux and macOS, install the *PlayWMA* plugin under Settings / Manage
+    Plugins. It uses `ffmpeg`, which you install on the LMS computer yourself.
+
+    You can also convert the files to FLAC. From WMA Lossless, that loses no quality.
+
 ### Why are there gaps between my MP3 tracks?
 
 :   The MP3 encoder adds a little padding at the start and end of each track. A player can only remove it if the
@@ -121,6 +187,17 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
     *Don't Stop The Music* is a different feature: a setting for each player that adds more music when the queue
     ends, whatever you played. It can use a Random Mix as its source.
 
+### Can LMS keep playing music that is similar to what I played?
+
+:   Yes, with *Don't Stop The Music*. Choose what it adds when the queue ends, for each player, under Settings /
+    Player / Don't Stop The Music. LMS itself doesn't analyze how music sounds; the closest it comes is *Song Mix
+    (limited to current genres)*.
+
+    Plugins add better choices, for example:
+
+    - *Bliss Mixer* analyzes your files and picks tracks that sound alike.
+    - *LastMix* uses Last.fm's data on similar artists and tracks.
+
 ### Does it matter whether I tick all genres or none in Random Mix?
 
 :   No. With every genre ticked, or with none ticked, Random Mix doesn't filter by genre at all.
@@ -134,11 +211,24 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
 ### How do I make a Random Mix from only part of my library?
 
 :   Use a library view. To make one, open Advanced Search (the link next to Search), search for the tracks you want,
-    and save the result with *Save as* … *As Library View*. Then choose that view under *Use library view* on the
-    Random Mix page.
+    and click *Advanced Search* at the top of the results. Enter a name under *Save as* and click *As Library View*.
+    Then choose that view under *Use library view* on the Random Mix page.
 
     For example, for a mix of online tracks only, set *Path* to "starts with" the service's prefix, such as `qobuz:`.
     The *Audiobooks* and *All Music without Audiobooks* views (see "How do I play audiobooks?") work the same way.
+
+### How do I make a playlist from play counts, ratings or other details?
+
+:   Use Advanced Search (the link next to Search). It can search by *Play Count*, *Rating*, *Bitrate*, file type and
+    much more. The results start with *All Songs*, which plays them all or adds them to the queue. To keep the
+    result as it is now, save the queue as a playlist.
+
+    To run the same search again later, click *Advanced Search* at the top of the results, enter a name under
+    *Save as* and click *Saved Search*. Your saved searches are in a list at the top of Advanced Search. They also
+    find music you add later.
+
+    For playlists that fill themselves by rules, install the *Dynamic Playlists* plugin, and *Dynamic Playlist
+    Creator* to write your own rules.
 
 ### How do I put a Random Mix on a preset or favorite?
 
@@ -157,6 +247,26 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
 
 :   On the remote, press *Shuffle*. Each press moves to the next mode: off, by song, by album. Holding *Shuffle*
     starts a Random Mix instead.
+
+### How do I add everything in New Music to the queue?
+
+:   In the Default web interface you can't: *New Music* has no *All Songs* item, so add the albums one by one.
+
+    In Material, open *New Music* and choose *Select* in the menu of the first album. Then hold Shift and click the
+    checkbox of the last album to select everything in between. The buttons at the top add the selection to the
+    queue or play it.
+
+### Can LMS show what I played recently?
+
+:   For each track in your library, LMS keeps the play count and the time you last played it. It counts a track as
+    played as soon as it starts. The menus *Recently Played Artists*, *Top Tracks* and *Popular Albums* use this;
+    see [How do I add Random Albums or other menus to My Music?](tags.md#how-do-i-add-random-albums-or-other-menus-to-my-music).
+
+    For a list of everything you played, in order, use a plugin:
+
+    - *What Was That Tune?* or *PlayLog* keeps a list in LMS.
+    - *Audioscrobbler* sends what you play to Last.fm or, since LMS 9.1, ListenBrainz. It comes with LMS, but you
+      have to enable it under Settings / Manage Plugins.
 
 ### How do I play audiobooks?
 
