@@ -3,6 +3,8 @@ layout: default
 title: "Lyrion Music Server FAQ: Playback & playlists"
 ---
 
+## Playing music
+
 ### How do I play music on my computer?
 
 :   Install a software player on the computer; it then shows up in LMS like any other player.
@@ -49,6 +51,8 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
 
     The players buffer the stream, so expect the sound to be several seconds behind the source. That is fine for
     records, but not for a TV picture.
+
+## Sound and file conversion
 
 ### How do I make all tracks play at the same volume (ReplayGain)?
 
@@ -176,6 +180,8 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
     192 kHz and waits 1000 ms; `-r :1000` sets only the delay
     (see the [Squeezelite manual](../players-and-controllers/squeezelite-manpage.md)).
 
+## Random Mix and the queue
+
 ### How do I keep a Random Mix playing?
 
 :   You don't have to do anything: *Add new items when old ones finish* is on by default, so Random Mix adds new
@@ -288,6 +294,8 @@ title: "Lyrion Music Server FAQ: Playback & playlists"
     *Maximum Playlist Length* under Settings / Advanced / Performance sets how many tracks the queue can hold: 2500
     by default, or 500 on Linux computers with little memory, and at least 10. When you add tracks to a full queue,
     LMS first removes tracks that have already played, then adds as many of the new ones as fit.
+
+## Playlists
 
 ### How do I make or edit a playlist file?
 
