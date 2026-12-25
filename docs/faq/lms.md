@@ -7,10 +7,10 @@ The FAQ is split into eight pages. This one has general questions; the others ar
 
 - [Installing & updating](installing.md): choosing a download, NAS and Docker, updating, starting and stopping, moving to another computer and uninstalling
 - [Logs](logs.md): what logs are, where to find them, how to share them and how to change their level of detail
-- [Internet radio & podcasts](radio.md): streams that fail, stations that aren't in the menus, TuneIn adverts and station logos
-- [Library scanning & files](scanning.md): rescans, missing files, scans that stall or fail, cue sheets, DSD and external drives
+- [Internet radio & podcasts](radio.md): streams that fail, stations that aren't in the menus, TuneIn, broadcaster plugins and station logos
+- [Library scanning & files](scanning.md): rescans, missing or damaged files, scans that stall or fail, exporting a list, cue sheets, DSD and external drives
 - [Tags, artwork & browsing](tags.md): covers, tags, how albums and artists are grouped, browsing and library views
-- [Playback & playlists](playback.md): playing on your computer, ReplayGain, transcoding, Random Mix, the queue and playlist files
+- [Playback & playlists](playback.md): playing on your computer, live sources, ReplayGain, transcoding, Random Mix, the queue and playlist files
 - [Players, sync & alarms](players.md): synchronizing players, volume and balance, power on, presets, alarms and screensavers
 
 ## Server and web interface
