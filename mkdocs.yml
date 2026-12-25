@@ -192,6 +192,7 @@ nav:
       - Classic/Boom/Transporter Graphics: reference/ip3k-graphics.md
   - FAQ:
     - General: faq/lms.md
+    - Installing & updating: faq/installing.md
     - Library scanning & files: faq/scanning.md
     - Tags, artwork & browsing: faq/tags.md
     - Playback & playlists: faq/playback.md
