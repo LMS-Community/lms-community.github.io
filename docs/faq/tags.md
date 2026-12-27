@@ -242,9 +242,10 @@ title: "Lyrion Music Server FAQ: Tags, artwork & browsing"
       Updated Albums*. An album moves to the top of that list whenever its files change.
     - Albums you saved at a music service, such as Spotify, are in New Music too. To keep one service out of
       the library, go to Settings / Advanced / Online Music Library Integration and choose *Do not integrate
-      online music collection* for it. To keep the albums but hide them on some players, tick *Create library
-      view with local tracks only (no music services)* on that page. Then choose the view *Local tracks only
-      (no music service)* for those players under My Music / *Library Views*.
+      online music collection* for it, and then run *Clear library and rescan everything*. To
+      keep the albums but hide them on some players, tick *Create library view with local tracks only (no music
+      services)* on that page. Then choose the view *Local tracks only (no music service)* for those players under
+      My Music / *Library Views*.
 
 ### How do I give people or players separate libraries?
 

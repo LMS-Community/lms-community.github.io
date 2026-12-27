@@ -3,7 +3,7 @@ layout: default
 title: "Lyrion Music Server FAQ: General"
 ---
 
-The FAQ is split into eight pages. This one has general questions; the others are:
+The FAQ is split into nine pages. This one has general questions; the others are:
 
 - [Installing & updating](installing.md): choosing a download, NAS and Docker, updating, starting and stopping, moving to another computer and uninstalling
 - [Logs](logs.md): what logs are, where to find them, how to share them and how to change their level of detail
@@ -12,6 +12,7 @@ The FAQ is split into eight pages. This one has general questions; the others ar
 - [Tags, artwork & browsing](tags.md): covers, tags, how albums and artists are grouped, browsing and library views
 - [Playback & playlists](playback.md): playing on your computer, live sources, ReplayGain, transcoding, Random Mix, the queue and playlist files
 - [Players, sync & alarms](players.md): synchronizing players, volume and balance, power on, presets, alarms and screensavers
+- [Plugins & bridges](plugins.md): installing, updating and removing plugins, AirPlay, Chromecast and UPnP/DLNA, scrobbling and music services in My Music
 
 ## Server and web interface
 
@@ -153,7 +154,8 @@ The FAQ is split into eight pages. This one has general questions; the others ar
 
 :   These services used to run through MySqueezebox.com. Since LMS 8.5.0 nothing depends on MySqueezebox.com
     any more: each service is a plugin that runs in your own LMS. Install it under Settings / Manage Plugins,
-    restart LMS when asked, and then set up your account in the plugin's settings.
+    restart LMS when asked, and then set up your account in the plugin's settings. See also
+    [How do I install, update or remove a plugin?](plugins.md#how-do-i-install-update-or-remove-a-plugin)
 
     - Spotify: Spotty or SpotOn
     - TIDAL: TIDAL local
