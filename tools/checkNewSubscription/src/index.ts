@@ -48,7 +48,7 @@ export default {
     const emailReputation = await checkEmailAddress(userEmail || '', env?.EMAILREP_API_KEY || '');
     DEBUG && console.log('Email reputation:', emailReputation);
 
-    const ipReputation = await checkIpAddress(userIp || '', env?.IPQS_API_KEY || '');
+    const ipReputation = undefined; //await checkIpAddress(userIp || '', env?.IPQS_API_KEY || '');
     DEBUG && console.log('IP reputation:', ipReputation);
 
     await sendResponse(email, emailReputation, ipReputation, env);
@@ -74,14 +74,14 @@ async function sendResponse(email: Email, emailReputation: any, ipReputation: an
     body += `<pre>${ JSON.stringify(emailReputation, null, 2) }</pre><br/>`;
   }
 
-  body += `<br/>--- IP Reputation ---<br/>`;
-  if (ipReputation.error) {
-    body += `Error checking IP reputation: ${ipReputation.error}\n`;
-  }
-  else {
-    body += `Fraud Score: ${ipReputation.fraud_score}<br/>`;
-    body += `<pre>${ JSON.stringify(ipReputation, null, 2)}</pre><br/>`;
-  }
+  // body += `<br/>--- IP Reputation ---<br/>`;
+  // if (ipReputation.error) {
+  //   body += `Error checking IP reputation: ${ipReputation.error}\n`;
+  // }
+  // else {
+  //   body += `Fraud Score: ${ipReputation.fraud_score}<br/>`;
+  //   body += `<pre>${ JSON.stringify(ipReputation, null, 2)}</pre><br/>`;
+  // }
 
   mime.addMessage({ contentType: 'text/html', data: body });
 

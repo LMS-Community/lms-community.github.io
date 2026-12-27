@@ -1,13 +1,13 @@
 {
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261028.1",
-    "@types/node": "^26.6.5",
-    "typescript": "^7.0.2"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "cloudflare": "^7.3.0",
+    "cloudflare": "^7.5.0",
     "mimetext": "^3.0.28",
-    "postal-mime": "^4.1.4"
+    "postal-mime": "^4.3.1"
   },
   "allowScripts": {
     "core-js-pure@3.46.0": true
