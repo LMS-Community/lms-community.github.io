@@ -17,9 +17,9 @@ The following data is gathered:
 - Operating System
 - Perl version
 - Hardware platform
-- Number and types of connected players
+- Number, types and models of players: those that are connected and those seen in the last 7 days, without group players
 - List of installed plugins
-- Selected skin
+- Selected skin and language
 - Number of tracks
 - Country (a lookup is done based on the IP address of the LMS-server which is then discarded)
 

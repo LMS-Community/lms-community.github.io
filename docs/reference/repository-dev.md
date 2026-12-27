@@ -83,7 +83,7 @@ The xml format is:
     If the plugin could be in more than one category then pick the one that you think end-users would be most likely to think of first when trying to find it.
     If you invent your own categorycode then it will be ignored and the plugin will appear in the 'misc' category.
 
-Further details are available in the comments of the Slim::Plugins::Extensions::Plugin source file.
+Further details are available in the comments of the `Slim::Utils::ExtensionsManager` source file.
 
 Take a look at pre-existing repository definition files to see how other developers have used this.
 You can see an aggregation of these in the auto-generated extension list at [LMS-Community/lms-plugin-repository](https://github.com/LMS-Community/lms-plugin-repository/blob/master/extensions.xml)
