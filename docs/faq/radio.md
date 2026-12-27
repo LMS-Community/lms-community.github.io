@@ -68,6 +68,19 @@ title: "Lyrion Music Server FAQ: Internet radio & podcasts"
     in LMS, add it to *Favorites*. This works from *My Presets* and from anywhere else in the *Radio* menu.
     Favorites are stored by LMS itself and are available on every player.
 
+### Is there a plugin for the BBC or another broadcaster?
+
+:   For many broadcasters, yes. Look under Settings / Manage Plugins or in the
+    [plugin directory](../plugins/directory.md). Some examples:
+
+    - Broadcasters: *BBC Sounds*, *Radio France*, *Sveriges Radio*, *CBC Radio-Canada Français*, *Planet Radio*,
+      *Times Radio* and *Virgin Radio (UK)*.
+    - Station directories: *RadioNet*, *Radio Browser*, *DK Radio* (Danish stations) and *RadioFeeds UK and Ireland*.
+
+    These plugins often offer more than the live stream, such as catch-up programmes or track information. If you
+    need help with one, ask in its thread in the
+    [3rd Party Plugins forum](https://forums.lyrion.org/forum/user-forums/3rd-party-software).
+
 ### Why do TuneIn stations start with an advert, and how do I avoid it?
 
 :   Stations played through TuneIn get TuneIn's own intro or advert before the stream starts, and LMS cannot
