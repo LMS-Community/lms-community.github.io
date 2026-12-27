@@ -99,6 +99,7 @@
 	- [#1780](https://github.com/LMS-Community/slimserver/pull/1780) \- Don't stop a remote playlist when the playing entry gets replaced (@gitze)
 	- [#1781](https://github.com/LMS-Community/slimserver/pull/1781) \- Don't undo a pause when a track start arrives late (@gitze)
 	- [#1783](https://github.com/LMS-Community/slimserver/pull/1783) \- Fix favorite add/del when browsing long album lists in Default skin (@darrell-k)
+	- [#1789](https://github.com/LMS-Community/slimserver/pull/1789) \- Fix handling of illegal characters in artwork filenames (@tosspot-red)
 
 - Other:
 
