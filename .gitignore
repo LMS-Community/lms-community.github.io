@@ -6,6 +6,7 @@ plugins.json
 **/node_modules
 .DS_Store
 **/.wrangler
+**/.cloudflare/
 tools/bug-extractor
 .env
 site
