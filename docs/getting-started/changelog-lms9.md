@@ -45,6 +45,7 @@
 	- [#1638](https://github.com/LMS-Community/slimserver/pull/1638) \- MUSICBRAINZ\_TRACKID is not unique, so use MUSICBRAINZ\_RELEASETRACKID if present. (@darrel-k, @mikes)
 	- [#1644](https://github.com/LMS-Community/slimserver/issues/1644) \- Improve check for writable folder, use more robust File::Copy::move() rather than rename().
 	- [#1750](https://github.com/LMS-Community/slimserver/pull/1750) \- Don't parse a saved playlist once per remote track (@stiefenm)
+	- [#1782](https://github.com/LMS-Community/slimserver/issues/1782) \- Cache images found during contributor picture scan in a temporary table to speed up scan.
 
 - Platform Support:
 
@@ -100,6 +101,8 @@
 	- [#1781](https://github.com/LMS-Community/slimserver/pull/1781) \- Don't undo a pause when a track start arrives late (@gitze)
 	- [#1783](https://github.com/LMS-Community/slimserver/pull/1783) \- Fix favorite add/del when browsing long album lists in Default skin (@darrell-k)
 	- [#1789](https://github.com/LMS-Community/slimserver/pull/1789) \- Fix handling of illegal characters in artwork filenames (@tosspot-red)
+	- [#1794](https://github.com/LMS-Community/slimserver/pull/1794) \- Fix rescan aborting if changed files have no album (@LarsSimonsen)
+	- [#1804](https://github.com/LMS-Community/slimserver/pull/1804) \- Fix single folder rescan removing tracks from other folders (@LarsSimonsen)
 
 - Other:
 
@@ -126,6 +129,7 @@
 	- [#1641](https://github.com/LMS-Community/slimserver/issues/1641) \- Trying to play a folder for which exists a playlist of the same name, the playlist would be played.
 	- [#1676](https://github.com/LMS-Community/slimserver/issues/1676) \- Cannot save Media Folders if invalid value is still in the list (eg. removed folder).
 	- [#1680](https://github.com/LMS-Community/slimserver/pull/1680) \- Don't crash the info menus on an id that doesn't exist (@jonstahl).
+	- [#1685](https://github.com/LMS-Community/slimserver/pull/1685) \- MusicMagic: don't double-encode non-ASCII paths when asking MusicIP about a track (@jonstahl)
 	- [#1692](https://github.com/LMS-Community/slimserver/issues/1692) \- Incorrect YEAR values for M4A files when DAY is an array reference.
 	- [Fix error downloading plugin updates from Github due to excessively long headers.](https://forums.lyrion.org/forum/user-forums/logitech-media-server/1839647-error-downloading-plugin-updates)
 	- [Fix TLS 1.3 delays](https://forums.lyrion.org/forum/developer-forums/developers/1843047) (thanks for the investigation, @crystalgipsy)
